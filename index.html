@@ -169,6 +169,34 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .xchip small{font-weight:400;opacity:.9}
 .x-new{background:#3E9B4F}.x-out{background:#D64545}.x-up{background:#185FA5}.x-dn{background:#E5A029;color:#1a1a1a}.x-eq{background:#9AA5B1;color:#1a1a1a}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.xsum{grid-template-columns:repeat(2,minmax(0,1fr))}.slope{height:400px}}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sig{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.02em;white-space:nowrap}
+.sig .mono{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.04em}
+.foot{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 28px}
+.foot .wrap{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;color:var(--sub)}
+.hero{margin-top:22px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.ringbox{position:relative;width:250px;height:250px;margin:auto}
+.ringbox svg{width:100%;height:100%;display:block}
+.rc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:40px}
+.rc small{font-size:13px;color:var(--sub)}
+.rc b{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.rc span{font-size:13px;margin-top:6px}.rc b+small{margin-top:-2px}
+.hchip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#e3f4ea,#103a26);color:light-dark(#1a7f4b,#7fd8a6)}
+.hchip.dn{background:light-dark(#fde8e6,#3d1512);color:var(--warn)}
+.hchip.eq{background:var(--bg);color:var(--sub)}
+.hleg{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-bottom:14px}
+.hleg div{display:flex;align-items:center;gap:8px;font-size:14px}
+.hleg i{width:12px;height:12px;border-radius:3px;flex:none}
+.hleg b{margin-left:auto;font-size:16px;font-variant-numeric:tabular-nums}
+.hins{display:grid;gap:10px}
+.hin{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.hin .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--card)}
+.hin .ic svg{width:18px;height:18px}
+.hin .t{font-size:13px;color:var(--sub);min-width:0}
+.hin .t b{display:block;font-size:16px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hin .n{margin-left:auto;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hin .n.up{color:light-dark(#1a7f4b,#7fd8a6)}.hin .n.dn{color:var(--warn)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:16px}.rt{align-items:flex-start}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw}
 #toast.on{opacity:1}
 @media(max-width:900px){.main,.two,.fcard{grid-template-columns:minmax(0,1fr)}.pic{order:-1}.pie{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.pdet{grid-column:1/-1}}
@@ -184,14 +212,17 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1 id="title">Soi chiếu danh mục quỹ</h1>
-    <p class="lede" id="lede">Nhập số tiền đang có ở từng quỹ để xem bạn thực sự sở hữu gì.</p>
+    <h1 id="title">Portfolio</h1>
+    <p class="lede" id="lede">Bạn thực sự sở hữu gì sau khi bóc tách quỹ</p>
    </div>
+   <div class="rt">
+    <span class="sig"><span class="mono">JSP</span>Made by JSP</span>
    <div class="prof">
     <label for="profSel" class="note">Hồ sơ</label>
     <select id="profSel"></select>
     <button id="profNew" class="ghost">+ Hồ sơ mới</button>
     <button id="profDel" class="ghost danger">Xóa hồ sơ</button>
+   </div>
    </div>
   </div>
   <div id="profForm" class="acts hide">
@@ -208,6 +239,11 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <main class="wrap">
  <div id="v-dash">
+  <section class="hero" aria-label="Tổng quan tài sản">
+   <div class="ringbox"><svg id="ring" viewBox="0 0 260 260" role="img" aria-label="Tỷ lệ các loại tài sản"></svg>
+    <div class="rc"><small>Tổng tài sản</small><b id="hTot">0</b><small>triệu đồng</small><span id="hChg"></span></div></div>
+   <div class="hside"><div class="hleg" id="hLeg"></div><div class="hins" id="hIns"></div></div>
+  </section>
   <section class="nwsec">
    <h2>Tổng tài sản qua các tháng</h2>
    <p class="note">Vẽ từ các mốc bạn bấm "Lưu mốc tháng này". Chạm vào chấm để xem số tháng đó.</p>
@@ -309,6 +345,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  </div>
 
 </main>
+<footer class="foot"><div class="wrap"><span class="sig"><span class="mono">JSP</span>Made by JSP</span><span id="footSrc">Dữ liệu quỹ: báo cáo các quỹ · Không phải khuyến nghị đầu tư</span></div></footer>
 <div id="toast" role="status"></div>
 
 <script id="fund-data" type="application/json">
@@ -1068,6 +1105,33 @@ function renderExt() {
 }
 $("addExt").onclick = () => { P().ext = P().ext || []; P().ext.push({id:Date.now(), type:"stock", name:"", sec:"", qty:0, price:0}); save(); renderExt(); renderResults(); const l = $("exts").querySelectorAll("[data-k=name]"); if (l.length) l[l.length - 1].focus(); };
 
+/* ---------- tổng quan (vòng tròn + 3 điều cần biết) ---------- */
+const ICO = {
+ up:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15 8 9l3 3 6-7"/><path d="M13 5h4v4"/></svg>',
+ tk:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/></svg>',
+ sec:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16V9M10 16V4M16 16v-5"/></svg>'};
+function renderHero(r, sl) {
+ const T = r.total, C = r.cls, R = 104, L = 2 * Math.PI * R;
+ let off = 0, arcs = `<circle cx="130" cy="130" r="${R}" fill="none" stroke="var(--bg)" stroke-width="30"/>`;
+ if (T) CLS.forEach(([k, l]) => { const f = C[k] / T; if (f <= 0) return; const len = f * L, gap = f < 1 ? Math.min(3, len / 3) : 0;
+  arcs += `<circle cx="130" cy="130" r="${R}" fill="none" stroke="var(--${k})" stroke-width="30" stroke-dasharray="${Math.max(len - gap, .1)} ${L}" stroke-dashoffset="${-off}" transform="rotate(-90 130 130)"><title>${l} ${pct(f * 100)}</title></circle>`; off += len; });
+ $("ring").innerHTML = arcs;
+ $("hTot").textContent = (T / 1e6).toLocaleString("vi-VN", {maximumFractionDigits: 1});
+ const h = (P().hist || [])[0], d = h && h.total ? T - h.total : null;
+ const cl = d === null ? "" : d > 0 ? "" : d < 0 ? "dn" : "eq";
+ $("hChg").innerHTML = T && d !== null ? `<span class="hchip ${cl}">${d > 0 ? "▲" : d < 0 ? "▼" : "="} ${pct(Math.abs(d) / h.total * 100)}</span>` : "";
+ $("hLeg").innerHTML = CLS.filter(([k]) => k === "st" || k === "bd" || k === "cs" || C[k] > 0).map(([k, l]) => `<div><i style="background:var(--${k})"></i>${l}<b>${pct(T ? C[k] / T * 100 : 0, 0)}</b></div>`).join("");
+ const row = (ic, bg, fg, lab, val, n, ncl) => `<div class="hin"><span class="ic" style="${bg ? "background:" + bg + ";" : ""}color:${fg}">${ICO[ic]}</span><div class="t">${lab}<b>${val}</b></div><div class="n ${ncl || ""}">${n}</div></div>`;
+ if (!T) { $("hIns").innerHTML = `<div class="hin"><div class="t">Bắt đầu<b>Nhập số tiền ở từng quỹ bên dưới</b></div></div>`; return; }
+ const a0 = r.list[0], s0 = sl[0], out = [];
+ if (d === null) out.push(row("up", "", "var(--sub)", "So với tháng trước", "Chưa có mốc để so", "–"));
+ else out.push(row("up", d >= 0 ? "light-dark(#e3f4ea,#103a26)" : "light-dark(#fde8e6,#3d1512)", d >= 0 ? "light-dark(#1a7f4b,#7fd8a6)" : "var(--warn)", `So với mốc ${esc(h.label)}`, `${d > 0 ? "Tăng" : d < 0 ? "Giảm" : "Không đổi"} ${short(Math.abs(d))}`, `${d > 0 ? "+" : d < 0 ? "−" : ""}${pct(Math.abs(d) / h.total * 100)}`, d > 0 ? "up" : d < 0 ? "dn" : ""));
+ if (a0) out.push(row("tk", "", "var(--st)", "Mã bạn nắm nhiều nhất", `${esc(a0.t)}${a0.n > 1 ? ", qua " + a0.n + " nguồn" : ""}`, pct(a0.v / T * 100)));
+ if (s0) out.push(row("sec", "", "var(--st)", "Ngành lớn nhất", esc(s0.label), pct(s0.v / T * 100, 0)));
+ $("hIns").innerHTML = out.join("");
+}
+$("footSrc").textContent = `Dữ liệu quỹ: báo cáo ${AS_OF} · Không phải khuyến nghị đầu tư`;
+
 /* ---------- kết quả ---------- */
 function renderResults() {
  const r = calc(), T = r.total, p = P(), C = r.cls;
@@ -1075,9 +1139,6 @@ function renderResults() {
  r.per.forEach(x => { const el = $("p-" + x.f.id); if (el) el.innerHTML = x.amt ? `<b>${pct(x.amt / T * 100, 0)}</b>` : ""; });
  $("exts").querySelectorAll(".ext").forEach(row => { const e = p.ext[+row.dataset.i]; const v = (+e.qty || 0) * (+e.price || 0); row.querySelector("[data-v]").textContent = v ? `= ${vnd(v)} · ${pct(v / T * 100)} danh mục` : ""; });
  const P100 = k => T ? C[k] / T * 100 : 0;
- const parts = CLS.filter(([k]) => P100(k) >= .5).map(([k, l]) => `${pct(P100(k), 0)} ${l.toLowerCase()}`);
- $("title").textContent = T ? `Bạn đang nắm ${parts.join(", ")}` : "Soi chiếu danh mục quỹ";
- $("lede").textContent = T ? `Tổng ${vnd(T)} · ${r.per.filter(x => x.amt > 0 && x.f.id !== OWN).length} quỹ${r.ex.amt ? " và " + r.ex.items.length + " tài sản ngoài quỹ" : ""} · hồ sơ "${S.active}"` : "Nhập số tiền ở từng quỹ và tài sản ngoài quỹ để xem bạn thực sự sở hữu gì.";
  $("lgGd").classList.toggle("hide", !C.gd); $("lgOt").classList.toggle("hide", !C.ot);
  $("bigbar").innerHTML = T ? CLS.map(([k, l]) => { const v = P100(k); return v > 0 ? `<div class="seg s-${k}" style="width:${v}%" title="${l} ${pct(v)}">${v >= 9 ? pct(v, 0) : ""}</div>` : ""; }).join("") : `<div class="empty" style="flex:1">Chưa có tài sản nào</div>`;
  const maxA = Math.max(1, ...r.per.map(x => x.amt));
@@ -1088,6 +1149,7 @@ function renderResults() {
 
  const sec = {}; r.list.forEach(h => { const o = sec[h.s] || (sec[h.s] = {label:h.s, v:0, tk:[]}); o.v += h.v; o.tk.push(h); });
  const sl = Object.values(sec).sort((a, b) => b.v - a.v);
+ renderHero(r, sl);
 
  const ins = [];
  if (T && r.list.length) {
