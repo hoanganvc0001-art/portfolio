@@ -5,7 +5,6 @@
 ## Tính năng
 - Bóc tách từng quỹ theo tỷ trọng cổ phiếu, trái phiếu, tiền; cộng gộp top 10 của mọi quỹ và tài sản tự nắm (cổ phiếu, trái phiếu, tiền gửi, vàng).
 - Biểu đồ tròn 15 mã lớn nhất, xem theo ngành, quỹ, loại tài sản; bấm để xem chi tiết.
-- Cảnh báo tập trung theo ngưỡng một mã, một ngành.
 - So sánh top 10 của từng quỹ giữa các kỳ: mã mới vào, bị loại, tăng, giảm.
 - Nhiều hồ sơ, nhật ký theo tháng, sao lưu ra file.
 

@@ -206,11 +206,6 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="legend"><span><i style="background:var(--st)"></i>Cổ phiếu</span><span><i style="background:var(--bd)"></i>Trái phiếu</span><span><i style="background:var(--cs)"></i>Tiền và tiền gửi</span><span id="lgGd"><i style="background:var(--gd)"></i>Vàng</span><span id="lgOt"><i style="background:var(--ot)"></i>Khác</span></div>
     <div id="fundBars"></div>
     <div class="kpis" id="kpis"></div>
-    <div class="alert" id="alertBox">
-     <h3 id="alertTitle">Cảnh báo tập trung</h3>
-     <div id="alertList"></div>
-     <div class="th"><b>Ngưỡng</b><label>một mã trên <input id="thTk" inputmode="decimal">%</label><label>một ngành trên <input id="thSec" inputmode="decimal">%</label></div>
-    </div>
    </div>
   </section>
 
@@ -1061,15 +1056,8 @@ function renderResults() {
  $("kpis").innerHTML = [["Tổng giá trị", vnd(T), "", "var(--line)"], ...CLS.filter(([k]) => k === "st" || k === "bd" || k === "cs" || C[k] > 0).map(([k, l, c]) => [l, short(C[k]), pct(P100(k)), c])]
   .map(([k, v, d, c]) => `<div class="kpi" style="border-color:${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
 
- /* cảnh báo tập trung */
- const th = p.alerts || {tk:5, sec:25}; $("thTk").value = fmtN(th.tk); $("thSec").value = fmtN(th.sec);
  const sec = {}; r.list.forEach(h => { const o = sec[h.s] || (sec[h.s] = {label:h.s, v:0, tk:[]}); o.v += h.v; o.tk.push(h); });
  const sl = Object.values(sec).sort((a, b) => b.v - a.v);
- const bad = T ? [...r.list.filter(h => h.v / T * 100 > th.tk).map(h => `Mã <b>${esc(h.t)}</b> chiếm ${pct(h.v / T * 100, 2)} (${short(h.v)}), qua ${h.n} nguồn: ${Object.keys(h.funds).map(id => esc(srcName(id))).join(", ")}.`),
-  ...sl.filter(s => s.v / T * 100 > th.sec).map(s => `Ngành <b>${esc(s.label)}</b> chiếm ${pct(s.v / T * 100)} (${short(s.v)}).`)] : [];
- $("alertTitle").textContent = bad.length ? `${bad.length} cảnh báo tập trung` : "Không có mã hay ngành nào vượt ngưỡng";
- $("alertBox").style.borderColor = bad.length ? "var(--warn)" : "var(--line)";
- $("alertList").innerHTML = bad.length ? `<ul>${bad.map(x => `<li>${x}</li>`).join("")}</ul><p class="note" style="margin-top:6px">Chỉ tính phần top 10 công bố, nên mức thật có thể còn cao hơn.</p>` : `<p class="ok">${T ? "Chỉ tính phần top 10 công bố và tài sản bạn tự mua." : "Nhập tài sản để kiểm tra."}</p>`;
 
  const ins = [];
  if (T && r.list.length) {
@@ -1086,7 +1074,6 @@ function renderResults() {
   + `<tr><td></td><td colspan="6" class="note" style="padding-top:12px">Tổng ${r.list.length} mã: cổ phiếu ${pct(sum("S") / T * 100)}, trái phiếu ${pct(sum("B") / T * 100)} danh mục.</td></tr>` : `<tr><td colspan="7" class="note">Chưa có dữ liệu.</td></tr>`;
  renderPie(r, sl);
 }
-[["thTk","tk"],["thSec","sec"]].forEach(([id, k]) => $(id).oninput = e => { P().alerts = P().alerts || {tk:5, sec:25}; P().alerts[k] = num(e.target.value); save(); clearTimeout(renderResults.t); renderResults.t = setTimeout(renderResults, 400); });
 
 /* ---------- biểu đồ tròn ---------- */
 const PAL = ["#185FA5","#E5A029","#1D9E8F","#D64545","#7A5BC7","#5BAA4A","#E2702B","#2BB3C9","#D3559B","#042C53","#A3A83A","#8C6A4F","#85B7EB","#B03AA8","#6B7F95"];
