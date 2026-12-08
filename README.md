@@ -8,7 +8,7 @@
 - Tổng quan đầu trang: vòng tròn tỷ lệ tài sản, tổng tiền và 3 điều cần biết.
 - Biểu đồ tổng tài sản qua các tháng, vẽ từ các mốc bạn tự lưu.
 - Hai vòng tròn trùng nhau (cuối trang): chọn 2 quỹ để xem phần danh mục cùng nắm và các mã chung, kèm xếp hạng mọi cặp quỹ.
-- Tab Vĩ mô: chỉ số thế giới và Việt Nam có nguồn, chia 3 cột xanh/vàng/đỏ, chấm điểm trọng số × xác suất × tác động ra kết luận (gồm lạm phát thế giới, chiến sự, giá dầu, nợ toàn cầu, nợ công Mỹ và Việt Nam), 3 kịch bản 12 tháng. Chỉ để tham khảo.
+- Tab Vĩ mô: chỉ số thế giới và Việt Nam có nguồn, chia 3 cột xanh/vàng/đỏ, chấm điểm trọng số × xác suất × tác động ra kết luận (33 yếu tố, trọng số theo số tổ chức nhắc tới trong báo cáo triển vọng 2027 của BlackRock, Goldman Sachs, Morgan Stanley, UBS, Vanguard, J.P. Morgan, IMF, SSI, VinaCapital; mặc định chỉ hiện điểm và 5 yếu tố mạnh nhất), 3 kịch bản 12 tháng. Chỉ để tham khảo.
 - Hồ sơ đầu tư: 7 câu hỏi, chỉ lưu trên máy bạn.
 - Khuyến nghị kiểu robo-advisor: tỷ lệ cổ phiếu neo theo Vanguard LifeStrategy và BlackRock iShares Core cho mức rủi ro của bạn, nghiêng theo vĩ mô tối đa ±5 điểm, hạ thêm nếu năm xấu giảm quá mức bạn chịu được; quy về 5 quỹ; mỗi quỹ có dải ±5% với đèn xanh/đỏ; một dòng hành động "Tháng này". Kiểm chứng: so với chuyên gia (Vanguard, BlackRock, J.P. Morgan LTCMA 2027), nhật ký khuyến nghị hằng tháng so với chuẩn 60/40 (chỉ lưu trên máy bạn).
 - Nhật ký dự báo: lưu mỗi lần cập nhật vĩ mô, chấm đúng/sai sau 3, 6, 12 tháng.

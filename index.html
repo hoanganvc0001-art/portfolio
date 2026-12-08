@@ -239,6 +239,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.r3>div{background:var(--card);border:1px solid var(--line);border-top:5px solid;border-radius:12px;padding:12px}
 .r3 small{display:block;color:var(--sub);font-size:13px;font-weight:600}.r3 b{display:block;font-size:30px;line-height:1.15;margin:2px 0}.r3 span{font-size:12px;color:var(--sub)}.r3 em{font-style:normal}
 .r3m{font-size:13px;color:var(--sub);margin-top:8px;text-align:center}.recd[open] .r3m u{display:none}
+.orgc{background:light-dark(#042C53,#B5D4F4)!important;color:light-dark(#fff,#042C53)!important}
 .act{background:#042C53;color:#fff;border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.5}.act small{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#B5D4F4;margin-bottom:2px}.act b{color:#fff}.actx{display:block;font-size:14px;color:#B5D4F4;margin-top:6px}
 .rech{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rech>div{background:var(--card);border-radius:10px;padding:8px 10px}.rech small{display:block;color:var(--sub);font-size:11.5px}.rech b{font-size:17px}
 @media(max-width:520px){.rech{grid-template-columns:1fr 1fr}}
@@ -298,6 +299,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mtor{display:grid;gap:6px;margin-top:12px}
 .mtr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13.5px}
 .mtr .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.mtr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;row-gap:2px}.mtr .n{grid-column:1/-1;white-space:normal}}
 .mtr .l,.mtr .r{height:16px;display:flex}.mtr .l{justify-content:flex-end;border-right:2px solid var(--line)}
 .mtr .l i{background:#b42318;border-radius:4px 0 0 4px}.mtr .r i{background:#1a7f4b;border-radius:0 4px 4px 0}
 .mtr .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -444,18 +446,17 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <div class="mverd" id="mVerd"></div>
   </section>
   <section>
-   <h2>Yếu tố tác động mạnh nhất tới cổ phiếu</h2>
+   <h2>5 yếu tố tác động mạnh nhất tới cổ phiếu</h2>
    <p class="note">Mỗi thanh = trọng số × xác suất × mức tác động. Xanh kéo điểm lên, đỏ kéo xuống. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>
    <div class="mtor" id="mTor"></div>
   </section>
   <section>
-   <h2>Các chỉ số, chia theo tín hiệu</h2>
+   <details class="mk awmore" style="margin:0"><summary><div class="t" id="mAllT">Xem tất cả yếu tố và 3 kịch bản</div></summary><div class="body">
+   <h3 class="awh">Các chỉ số, chia theo tín hiệu</h3>
    <p class="note">Bấm vào thẻ để xem ảnh hưởng và cách chấm điểm. Mỗi thẻ có nguồn và ngày.</p>
    <div class="m3" id="m3"></div>
    <p class="note" id="mMiss" style="margin-top:10px"></p>
-  </section>
-  <section>
-   <h2>3 kịch bản 12 tháng tới (12/2026 – 12/2027)</h2>
+   <h3 class="awh">3 kịch bản 12 tháng tới (12/2026 – 12/2027)</h3>
    <p class="note">Xác suất tính từ điểm tổng hợp ở trên, không phải con số cố định. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>
    <div class="mscn">
     <div class="msc s1"><div class="msh"><b>Bảo thủ</b><span data-pr="bear"></span></div><div class="mpb"><i data-pb="bear"></i></div>
@@ -468,6 +469,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
      <p>Lạm phát Mỹ hạ nhanh, Fed dừng tăng và có thể giảm lãi suất giữa 2027. USD yếu đi, dầu dưới 80 USD. Vốn FTSE vào mạnh, khối ngoại mua ròng, P/E VN-Index hồi về gần trung bình 5 năm.</p>
      <div class="msig"><b>Dấu hiệu nhận biết</b><ul><li>Lạm phát lõi Mỹ dưới 2,5%</li><li>TP Mỹ 10 năm dưới 4,5%</li><li>DXY dưới 100</li><li>Khối ngoại mua ròng 2 tháng liền</li></ul></div></div>
    </div>
+   </div></details>
   </section>
   <section>
    <h2>Khuyến nghị phân bổ cho bạn</h2>
@@ -517,7 +519,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <section>
    <details class="mmeth"><summary>Phương pháp chấm điểm và giới hạn</summary>
     <ol>
-     <li>Mỗi chỉ số có 4 thông số: <b>xác suất</b> tác động xảy ra trong 12 tháng (0–100%), <b>tác động lên cổ phiếu</b> và <b>lên trái phiếu</b> (từ −3 rất xấu tới +3 rất tốt), và <b>trọng số</b> (1–3, độ quan trọng với danh mục quỹ Việt Nam).</li>
+     <li>Mỗi chỉ số có 4 thông số: <b>xác suất</b> tác động xảy ra trong 12 tháng (0–100%), <b>tác động lên cổ phiếu</b> và <b>lên trái phiếu</b> (từ −3 rất xấu tới +3 rất tốt), và <b>trọng số</b> 1–3.</li>
+     <li><b>Trọng số theo mức đồng thuận:</b> đếm số tổ chức nhắc yếu tố đó trong báo cáo triển vọng 2027. Yếu tố thế giới so với 7 tổ chức quốc tế (BlackRock, Goldman Sachs, Morgan Stanley, UBS, Vanguard, J.P. Morgan, IMF); yếu tố Việt Nam so với 2 công ty Việt Nam (SSI, VinaCapital). Dưới 30% số tổ chức là 1, 30–59% là 2, từ 60% là 3. Xác suất và mức tác động vẫn do AI phán đoán.</li>
      <li>Đóng góp của chỉ số = trọng số × xác suất × tác động.</li>
      <li>Điểm tổng hợp = tổng đóng góp ÷ tổng (trọng số × xác suất × 3), quy về thang −100 tới +100. Trên +15 là Nghiêng tích cực, dưới −15 là Nghiêng phòng thủ, ở giữa là Trung tính.</li>
      <li>Xác suất kịch bản: Bảo thủ = 25% − điểm ÷ 200, Lạc quan = 25% + điểm ÷ 200 (giới hạn 10–45%), Cơ sở là phần còn lại.</li>
@@ -596,14 +599,21 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.7,
    "eq": 1,
    "bd": 0,
-   "w": 2
+   "w": 3,
+   "o": [
+    "Goldman Sachs",
+    "Morgan Stanley",
+    "Vanguard",
+    "BlackRock",
+    "IMF"
+   ]
   },
   {
-   "l": "Lãi suất Fed (Mỹ)",
+   "l": "Fed và các NHTW tăng lãi suất tiếp",
    "c": "r",
    "v": "3,75–4,00",
    "u": "%/năm",
-   "d": "Giữ nguyên ngày 28/10 sau lần tăng 0,25% hồi tháng 9. Họp tiếp ngày 9/12, giới phân tích dự báo tăng lên 4,25%.",
+   "d": "Giữ nguyên ngày 28/10 sau lần tăng 0,25% hồi tháng 9. Họp tiếp ngày 9/12, giới phân tích dự báo tăng lên 4,25%. Goldman Sachs dự báo Fed có thể tăng vào 12/2026 và 3/2027; Morgan Stanley cho rằng các NHTW lớn tăng tới đầu 2027, giảm sớm nhất 2028.",
    "i": [
     [
      "Cổ phiếu",
@@ -622,10 +632,17 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     ]
    ],
    "z": "TG",
-   "p": 0.7,
+   "p": 0.6,
    "eq": -2,
    "bd": -1,
-   "w": 3
+   "w": 3,
+   "o": [
+    "Goldman Sachs",
+    "Morgan Stanley",
+    "UBS",
+    "BlackRock",
+    "Vanguard"
+   ]
   },
   {
    "l": "Lợi suất TP Mỹ 10 năm",
@@ -659,7 +676,13 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.6,
    "eq": -2,
    "bd": -1,
-   "w": 3
+   "w": 2,
+   "o": [
+    "UBS",
+    "Vanguard",
+    "Morgan Stanley",
+    "BlackRock"
+   ]
   },
   {
    "l": "Chỉ số USD (DXY)",
@@ -688,19 +711,22 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.6,
    "eq": -2,
    "bd": -1,
-   "w": 2
+   "w": 1,
+   "o": [
+    "Morgan Stanley"
+   ]
   },
   {
    "z": "TG",
-   "l": "Chứng khoán Mỹ và rủi ro AI",
+   "l": "Chu kỳ đầu tư AI đạt đỉnh sớm",
    "c": "y",
-   "p": 0.35,
+   "p": 0.45,
    "eq": -2,
    "bd": 0,
-   "w": 2,
+   "w": 3,
    "v": "−11,6",
    "u": "% S&P 500 từ đỉnh",
-   "d": "S&P 500 giảm từ đỉnh 7.818,93 (06/10) về 6.910,39 (20/11) vì lo ngại đầu tư AI. Mục tiêu cuối 2027 của các ngân hàng: Goldman Sachs và Morgan Stanley 8.700, JPMorgan 8.500–8.700, BofA 8.200.",
+   "d": "Goldman Sachs: chi đầu tư AI tăng từ 1.100 lên 1.800 tỷ USD năm 2027 nhưng có thể chậm lại từ đầu 2027. Vanguard: giai đoạn chuyển từ xây hạ tầng sang ứng dụng nhiều khả năng gập ghềnh, có thể điều chỉnh mạnh. UBS hạ cổ phiếu toàn cầu về Trung lập vì bất định chu kỳ AI. S&P 500 đang thấp hơn đỉnh 11,6%.",
    "i": [
     [
      "Cổ phiếu",
@@ -717,6 +743,13 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
      "https://beinsure.com/news/sp500-forecast-wall-street-sees-recovery-after-correction/",
      "21/11/2026"
     ]
+   ],
+   "o": [
+    "Goldman Sachs",
+    "Morgan Stanley",
+    "UBS",
+    "Vanguard",
+    "BlackRock"
    ]
   },
   {
@@ -746,7 +779,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.6,
    "eq": -1,
    "bd": 1,
-   "w": 1
+   "w": 1,
+   "o": [
+    "Goldman Sachs"
+   ]
   },
   {
    "l": "Thuế Mỹ với hàng Việt Nam",
@@ -775,7 +811,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.9,
    "eq": -1,
    "bd": 0,
-   "w": 2
+   "w": 1,
+   "o": [
+    "Morgan Stanley"
+   ]
   },
   {
    "l": "Giá dầu Brent",
@@ -795,6 +834,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     [
      "Năng lượng",
      "Giá dầu cao hơn trước chiến tranh khoảng 30%, cước tàu chở dầu sang châu Á tới khoảng 37 USD/thùng, gấp hơn 5 lần trước chiến tranh. Việt Nam nhập khẩu ròng xăng dầu nên lạm phát và tỷ giá chịu áp lực. (Thông tin không rõ ràng) - Kết quả do AI suy luận"
+    ],
+    [
+     "Hai chiều",
+     "Goldman Sachs dự báo Brent 78 USD cuối 2027, Morgan Stanley dự báo khoảng 75 USD quý 4/2027: nếu đúng, dầu giảm là tin tốt cho Việt Nam (nhập khẩu ròng). Rủi ro tăng vọt do chiến sự đã tính riêng ở mục Chiến tranh."
     ]
    ],
    "s": [
@@ -810,10 +853,16 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     ]
    ],
    "z": "TG",
-   "p": 0.4,
-   "eq": -2,
-   "bd": -1,
-   "w": 3
+   "p": 0.5,
+   "eq": 1,
+   "bd": 1,
+   "w": 2,
+   "o": [
+    "Goldman Sachs",
+    "Morgan Stanley",
+    "BlackRock",
+    "IMF"
+   ]
   },
   {
    "l": "Vàng thế giới",
@@ -843,7 +892,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.5,
    "eq": 0,
    "bd": 0,
-   "w": 1
+   "w": 1,
+   "o": [
+    "Morgan Stanley"
+   ]
   },
   {
    "l": "Lãi suất NHNN (OMO)",
@@ -872,7 +924,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.6,
    "eq": 1,
    "bd": 1,
-   "w": 2
+   "w": 2,
+   "o": [
+    "SSI"
+   ]
   },
   {
    "l": "Tỷ giá USD/VND",
@@ -906,7 +961,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.5,
    "eq": -2,
    "bd": -2,
-   "w": 3
+   "w": 1,
+   "o": []
   },
   {
    "l": "Lạm phát (CPI)",
@@ -935,14 +991,15 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.7,
    "eq": 1,
    "bd": 1,
-   "w": 2
+   "w": 1,
+   "o": []
   },
   {
    "l": "Tín dụng và vay margin",
    "c": "y",
    "v": "14,4",
    "u": "% tín dụng đến T11",
-   "d": "Dư nợ cho vay ký quỹ (margin) toàn ngành khoảng 447.900 tỷ đồng ngày 30/9, mức kỷ lục, quý 3 chỉ tăng 1,2%.",
+   "d": "Dư nợ cho vay ký quỹ (margin) toàn ngành khoảng 447.900 tỷ đồng ngày 30/9, mức kỷ lục, quý 3 chỉ tăng 1,2%. Dư nợ tín dụng khoảng 145% GDP, doanh nghiệp phụ thuộc vốn ngân hàng (AMRO, VinaCapital dẫn lại, 19/10/2026).",
    "i": [
     [
      "Cổ phiếu",
@@ -969,7 +1026,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.4,
    "eq": -2,
    "bd": 0,
-   "w": 2
+   "w": 2,
+   "o": [
+    "VinaCapital"
+   ]
   },
   {
    "l": "Lợi suất TPCP 10 năm",
@@ -998,7 +1058,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.7,
    "eq": 1,
    "bd": 1,
-   "w": 1
+   "w": 1,
+   "o": []
   },
   {
    "l": "Tăng trưởng GDP",
@@ -1037,7 +1098,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.8,
    "eq": 2,
    "bd": 0,
-   "w": 3
+   "w": 2,
+   "o": [
+    "VinaCapital"
+   ]
   },
   {
    "l": "Lợi nhuận doanh nghiệp 2027",
@@ -1066,7 +1130,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.6,
    "eq": 2,
    "bd": 0,
-   "w": 3
+   "w": 2,
+   "o": [
+    "SSI"
+   ]
   },
   {
    "l": "Định giá VN-Index (P/E)",
@@ -1095,7 +1162,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.7,
    "eq": 2,
    "bd": 0,
-   "w": 3
+   "w": 2,
+   "o": [
+    "SSI"
+   ]
   },
   {
    "l": "Khối ngoại",
@@ -1124,7 +1194,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.6,
    "eq": -1,
    "bd": 0,
-   "w": 2
+   "w": 2,
+   "o": [
+    "SSI"
+   ]
   },
   {
    "l": "Nâng hạng FTSE",
@@ -1153,7 +1226,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.8,
    "eq": 1,
    "bd": 0,
-   "w": 2
+   "w": 2,
+   "o": [
+    "SSI"
+   ]
   },
   {
    "l": "Gửi tiết kiệm 12 tháng",
@@ -1178,7 +1254,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.8,
    "eq": 0,
    "bd": 0,
-   "w": 1
+   "w": 1,
+   "o": []
   },
   {
    "l": "Vàng miếng SJC",
@@ -1203,7 +1280,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.7,
    "eq": 0,
    "bd": 0,
-   "w": 1
+   "w": 1,
+   "o": []
   },
   {
    "l": "Lạm phát thế giới",
@@ -1232,7 +1310,13 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.6,
    "eq": -1,
    "bd": -1,
-   "w": 2
+   "w": 2,
+   "o": [
+    "IMF",
+    "UBS",
+    "BlackRock",
+    "Goldman Sachs"
+   ]
   },
   {
    "l": "Chiến tranh, địa chính trị",
@@ -1266,7 +1350,13 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.35,
    "eq": -3,
    "bd": -1,
-   "w": 3
+   "w": 2,
+   "o": [
+    "Goldman Sachs",
+    "Morgan Stanley",
+    "BlackRock",
+    "IMF"
+   ]
   },
   {
    "l": "Nợ toàn cầu",
@@ -1295,7 +1385,13 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.25,
    "eq": -2,
    "bd": -2,
-   "w": 2
+   "w": 2,
+   "o": [
+    "Goldman Sachs",
+    "IMF",
+    "BlackRock",
+    "Vanguard"
+   ]
   },
   {
    "l": "Nợ công Mỹ",
@@ -1324,7 +1420,11 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.45,
    "eq": -2,
    "bd": -2,
-   "w": 2
+   "w": 1,
+   "o": [
+    "Goldman Sachs",
+    "Vanguard"
+   ]
   },
   {
    "l": "Nợ công Việt Nam",
@@ -1353,18 +1453,213 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "p": 0.8,
    "eq": 1,
    "bd": 1,
+   "w": 2,
+   "o": [
+    "VinaCapital"
+   ]
+  },
+  {
+   "l": "Định giá và độ tập trung cổ phiếu Mỹ",
+   "c": "y",
+   "v": "39",
+   "u": "% S&P 500 nằm ở 10 mã lớn",
+   "d": "UBS: 10 mã lớn nhất, phần lớn gắn với AI, chiếm 39% chỉ số, nên ít chỗ cho thất vọng. Vanguard: định giá cao, lợi suất cổ phiếu Mỹ chỉ khoảng 5–8%/năm trong 3–5 năm tới.",
+   "i": [
+    [
+     "Cổ phiếu",
+     "Nếu cổ phiếu Mỹ điều chỉnh, vốn ngoại rút khỏi thị trường mới nổi."
+    ],
+    [
+     "Trái phiếu",
+     "Không ảnh hưởng trực tiếp."
+    ]
+   ],
+   "s": [],
+   "z": "TG",
+   "p": 0.4,
+   "eq": -1,
+   "bd": 0,
+   "o": [
+    "UBS",
+    "Vanguard"
+   ],
    "w": 1
+  },
+  {
+   "l": "Bầu cử châu Âu 2027",
+   "c": "y",
+   "v": "Pháp 4/2027",
+   "u": "và Ý",
+   "d": "BlackRock và Morgan Stanley nhắc áp lực tài khóa, chính trị trước bầu cử tổng thống Pháp tháng 4/2027 và bầu cử Ý.",
+   "i": [
+    [
+     "Cổ phiếu",
+     "Ảnh hưởng tới Việt Nam nhỏ, chủ yếu qua tâm lý toàn cầu và đồng euro. (Thông tin không rõ ràng) - Kết quả do AI suy luận"
+    ],
+    [
+     "Trái phiếu",
+     "Không đáng kể với Việt Nam."
+    ]
+   ],
+   "s": [],
+   "z": "TG",
+   "p": 0.4,
+   "eq": -1,
+   "bd": 0,
+   "o": [
+    "BlackRock",
+    "Morgan Stanley"
+   ],
+   "w": 1
+  },
+  {
+   "l": "Dòng vốn ưu tiên thị trường mới nổi",
+   "c": "g",
+   "v": "Tăng tỷ trọng",
+   "u": "BlackRock, Morgan Stanley",
+   "d": "BlackRock ưu tiên cổ phiếu thị trường mới nổi cả ngắn và dài hạn. Morgan Stanley đặt tỷ trọng tối đa cổ phiếu, cho rằng Nhật và thị trường mới nổi có dư địa tăng lớn nhất.",
+   "i": [
+    [
+     "Cổ phiếu",
+     "Thuận cho Việt Nam khi đã vào rổ FTSE mới nổi."
+    ],
+    [
+     "Trái phiếu",
+     "Không ảnh hưởng trực tiếp."
+    ]
+   ],
+   "s": [],
+   "z": "TG",
+   "p": 0.5,
+   "eq": 2,
+   "bd": 0,
+   "o": [
+    "BlackRock",
+    "Morgan Stanley"
+   ],
+   "w": 1
+  },
+  {
+   "l": "Đòn bẩy và ETF đòn bẩy",
+   "c": "y",
+   "v": "–",
+   "u": "",
+   "d": "BlackRock cảnh báo giao dịch nhỏ lẻ, ETF đòn bẩy và giao dịch 24/7 có thể khuếch đại các cú bán tháo. Chưa có số liệu đo lường.",
+   "i": [
+    [
+     "Cổ phiếu",
+     "Làm cú giảm sâu và nhanh hơn khi có tin xấu."
+    ],
+    [
+     "Trái phiếu",
+     "Không đáng kể."
+    ]
+   ],
+   "s": [],
+   "z": "TG",
+   "p": 0.3,
+   "eq": -1,
+   "bd": 0,
+   "o": [
+    "BlackRock"
+   ],
+   "w": 1
+  },
+  {
+   "l": "Đầu tư công, hạ tầng",
+   "c": "g",
+   "v": "~7",
+   "u": "% GDP",
+   "d": "VinaCapital: đầu tư hạ tầng khoảng 7% GDP là chất xúc tác, dự báo GDP 2027 tăng 8–10%. SSI: các dự án khởi công 2025–2026 bước vào thi công, hỗ trợ xây dựng, vật liệu, khu công nghiệp, điện.",
+   "i": [
+    [
+     "Cổ phiếu",
+     "Hỗ trợ lợi nhuận ngành xây dựng, vật liệu, ngân hàng."
+    ],
+    [
+     "Trái phiếu",
+     "Chính phủ phát hành nhiều hơn, lợi suất có thể nhích. (Thông tin không rõ ràng) - Kết quả do AI suy luận"
+    ]
+   ],
+   "s": [],
+   "z": "VN",
+   "p": 0.7,
+   "eq": 2,
+   "bd": -1,
+   "o": [
+    "SSI",
+    "VinaCapital"
+   ],
+   "w": 3
+  },
+  {
+   "l": "Nâng hạng MSCI",
+   "c": "y",
+   "v": "10/18",
+   "u": "tiêu chí đạt",
+   "d": "SSI: Việt Nam đạt 10/18 tiêu chí của MSCI. Cơ chế thanh toán bù trừ trung tâm (CCP) dự kiến đầu 2027 có thể giúp vào danh sách theo dõi. Vốn thụ động FTSE có thể khoảng 2,7 tỷ USD năm 2027.",
+   "i": [
+    [
+     "Cổ phiếu",
+     "Nếu vào danh sách theo dõi, kỳ vọng dòng vốn lớn. Khả năng trong 12 tháng chưa cao. (Thông tin không rõ ràng) - Kết quả do AI suy luận"
+    ],
+    [
+     "Trái phiếu",
+     "Không ảnh hưởng trực tiếp."
+    ]
+   ],
+   "s": [],
+   "z": "VN",
+   "p": 0.3,
+   "eq": 2,
+   "bd": 0,
+   "o": [
+    "SSI"
+   ],
+   "w": 2
+  },
+  {
+   "l": "Nâng hạng tín nhiệm quốc gia",
+   "c": "y",
+   "v": "Còn 1 bậc",
+   "u": "tới hạng đầu tư",
+   "d": "CEO VinaCapital Don Lâm (26/11/2026): Việt Nam chỉ còn một bậc tới hạng tín nhiệm đầu tư, có thể đạt sớm nhất năm 2027, sớm hơn mục tiêu 2030 của Chính phủ.",
+   "i": [
+    [
+     "Cổ phiếu",
+     "Giảm chi phí vốn, thu hút quỹ lớn chỉ được đầu tư vào hạng đầu tư."
+    ],
+    [
+     "Trái phiếu",
+     "Lợi suất có thể giảm."
+    ]
+   ],
+   "s": [
+    [
+     "Bloomberg Businessweek VN",
+     "https://bbw.vn/viet-nam-co-the-dat-hang-tin-nhiem-dau-tu-ngay-nam-2027-61816.html",
+     "26/11/2026"
+    ]
+   ],
+   "z": "VN",
+   "p": 0.35,
+   "eq": 1,
+   "bd": 1,
+   "o": [
+    "VinaCapital"
+   ],
+   "w": 2
   }
  ],
- "missing": "Chưa tra được số đáng tin: tăng trưởng GDP Trung Quốc quý 3, chỉ số VIX, lũy kế khối ngoại từ đầu năm, xác suất suy thoái Mỹ mới nhất của các ngân hàng, phí bán của từng quỹ, diễn biến Nga – Ukraine mới nhất, tỷ lệ nợ/GDP toàn cầu.",
+ "missing": "Chưa tra được số đáng tin: tăng trưởng GDP Trung Quốc quý 3, chỉ số VIX, lũy kế khối ngoại từ đầu năm, xác suất suy thoái Mỹ mới nhất của các ngân hàng, phí bán của từng quỹ, diễn biến Nga – Ukraine mới nhất (Morgan Stanley có nhắc), tỷ lệ nợ/GDP toàn cầu.",
  "log": [
   {
    "d": "08/12/2026",
-   "sc": -10,
+   "sc": 3,
    "pr": [
-    30,
+    23,
     50,
-    20
+    27
    ],
    "v": "Trung tính",
    "vn": 1659.55,
@@ -1378,7 +1673,58 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "r12": null
   }
  ],
- "bt": "Chưa làm được: chưa tra được chuỗi P/E và điểm VN-Index cuối mỗi năm từ một nguồn đáng tin để chạy lại cách chấm điểm trên các năm trước."
+ "bt": "Chưa làm được: chưa tra được chuỗi P/E và điểm VN-Index cuối mỗi năm từ một nguồn đáng tin để chạy lại cách chấm điểm trên các năm trước.",
+ "orgs": {
+  "BlackRock": [
+   "https://www.businesstoday.in/india/story/beyond-ai-capex-blackrock-sees-adoption-drive-higher-yields-and-india-appeal-in-2027-outlook-570917-2026-12-03",
+   "03/12/2026"
+  ],
+  "Goldman Sachs": [
+   "https://cryptobriefing.com/goldman-sachs-2027-outlook-ai-risk/",
+   "14/11/2026"
+  ],
+  "Morgan Stanley": [
+   "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027",
+   "18/11/2026"
+  ],
+  "UBS": [
+   "https://investinglive.com/stock-market-update/ubs-cuts-global-stocks-to-neutral-days-after-morgan-stanley-went-maximum-overweight/",
+   "20/11/2026"
+  ],
+  "Vanguard": [
+   "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/ai-booms-critical-next-phase.html",
+   "19/11/2026"
+  ],
+  "J.P. Morgan": [
+   "https://am.jpmorgan.com/us/en/asset-management/institutional/about-us/media/press-releases/jp-morgan-releases-2027-long-term-capital-market-assumptions/",
+   "19/10/2026"
+  ],
+  "IMF": [
+   "https://www.imf.org/en/Publications/WEO/issues/2026/10/13/world-economic-outlook-october-2026",
+   "13/10/2026"
+  ],
+  "SSI": [
+   "https://thoibaotaichinhvietnam.vn/chung-khoan-ssi-du-bao-vn-index-co-the-dat-1-940-diem-trong-nam-2027-205240.html",
+   "12/10/2026"
+  ],
+  "VinaCapital": [
+   "https://bbw.vn/ha-tang-la-tru-cot-tang-truong-viet-nam-2027-nguon-von-tiep-tuc-la-nut-that-61018.html",
+   "19/10/2026"
+  ]
+ },
+ "orgTG": [
+  "BlackRock",
+  "Goldman Sachs",
+  "Morgan Stanley",
+  "UBS",
+  "Vanguard",
+  "J.P. Morgan",
+  "IMF"
+ ],
+ "orgVN": [
+  "SSI",
+  "VinaCapital"
+ ]
 }</script>
 <script id="fund-data" type="application/json">
 {
@@ -2333,25 +2679,27 @@ const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v));
 function macroScore(f, zs) { const it = MAC.items.filter(x => !zs || zs.includes(x.z)); const den = it.reduce((a, x) => a + x.w * x.p * 3, 0); return den ? 100 * it.reduce((a, x) => a + x.w * x.p * x[f], 0) / den : 0; }
 const scnProb = () => { const sc = macroScore("eq"), cl = v => Math.min(.45, Math.max(.10, v)), bear = cl(.25 - sc / 200), bull = cl(.25 + sc / 200); return {bear, base:1 - bear - bull, bull, sc}; };
 const verdict = v => v > 15 ? "Nghiêng tích cực" : v < -15 ? "Nghiêng phòng thủ" : "Trung tính";
+const orgN = x => { const pool = x.z === "TG" ? MAC.orgTG : MAC.orgVN; if (!pool) return ""; const n = (x.o || []).filter(k => pool.includes(k)).length; return `${n}/${pool.length} ${x.z === "TG" ? "tổ chức quốc tế" : "công ty VN"}`; };
 function renderMacroStatic() {
+ if ($("mAllT")) $("mAllT").textContent = `Xem tất cả ${MAC.items.length} yếu tố và 3 kịch bản`;
  $("mAsOf").textContent = `Cập nhật ${MAC.asOf}. Ô ghi "–" là chưa tra được số đáng tin.`;
  const eq = macroScore("eq"), bd = macroScore("bd"), tg = macroScore("eq", ["TG"]), vn = macroScore("eq", ["VN"]), pr = scnProb();
  $("mVerd").innerHTML = `<div><div class="lab">Kết luận 12 tháng cho cổ phiếu Việt Nam</div><div class="big">${verdict(eq)} · ${sgn(eq)}</div>
   <div class="mgauge"><i style="left:${(eq + 100) / 2}%"></i></div><div class="mgl"><span>−100 phòng thủ</span><span>0</span><span>+100 tích cực</span></div>
-  <p>Thế giới đang kéo xuống mạnh (lãi suất Mỹ, USD, rủi ro AI), còn nội tại Việt Nam kéo lên (tăng trưởng, lợi nhuận, định giá rẻ). Hai lực gần cân nhau, nên giữ cổ phiếu ở mức vừa phải, có đệm trái phiếu, tiền và vàng.</p>
+  <p>Thế giới đang kéo xuống (các ngân hàng trung ương có thể tăng lãi suất tiếp, chu kỳ đầu tư AI có thể đạt đỉnh, chiến sự Trung Đông), còn nội tại Việt Nam kéo lên (đầu tư công, tăng trưởng, định giá rẻ). Hai lực gần cân nhau, nên giữ tỷ lệ cổ phiếu gần mức dài hạn của bạn.</p>
   <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></div>
   <div class="msub"><div><small>Lực từ thế giới</small><b>${sgn(tg)}</b><small>${verdict(tg)}</small></div><div><small>Lực từ Việt Nam</small><b>${sgn(vn)}</b><small>${verdict(vn)}</small></div>
   <div><small>Điểm trái phiếu</small><b>${sgn(bd)}</b><small>${verdict(bd)}</small></div><div><small>Xác suất kịch bản</small><b style="font-size:18px">${Math.round(pr.bear * 100)} / ${Math.round(pr.base * 100)} / ${Math.round(pr.bull * 100)}%</b><small>Bảo thủ / Cơ sở / Lạc quan</small></div></div>`;
- const con = MAC.items.map(x => ({x, c:x.w * x.p * x.eq})).filter(o => o.c).sort((a, b) => Math.abs(b.c) - Math.abs(a.c)).slice(0, 10), mx = Math.max(...con.map(o => Math.abs(o.c)));
+ const con = MAC.items.map(x => ({x, c:x.w * x.p * x.eq})).filter(o => o.c).sort((a, b) => Math.abs(b.c) - Math.abs(a.c)).slice(0, 5), mx = Math.max(...con.map(o => Math.abs(o.c)));
  $("mTor").innerHTML = con.map(({x, c}) => `<div class="mtr"><span class="n">${esc(x.l)}</span><span class="l">${c < 0 ? `<i style="width:${-c / mx * 100}%"></i>` : ""}</span><span class="r">${c > 0 ? `<i style="width:${c / mx * 100}%"></i>` : ""}</span><span class="v" style="color:${c > 0 ? "light-dark(#1a7f4b,#7fd8a6)" : "var(--warn)"}">${c > 0 ? "+" : "−"}${Math.abs(c).toLocaleString("vi-VN", {maximumFractionDigits:1})}</span></div>`).join("");
  const zl = {TG:"Thế giới", VN:"Việt Nam", K:"Kênh khác"}, cols = [["g","#1a7f4b","Thuận lợi"],["y","#E5A029","Theo dõi"],["r","#b42318","Bất lợi"]];
  const fx = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
  $("m3").innerHTML = cols.map(([c, col, lab]) => { const it = MAC.items.filter(x => x.c === c).sort((a, b) => b.w * b.p * Math.abs(b.eq) - a.w * a.p * Math.abs(a.eq));
   return `<div class="mcol ${c}"><div class="mcolh"><i style="background:${col}"></i>${lab}<span>${it.length} chỉ số</span></div>` + it.map(x => `<details class="mk"><summary>
    <div class="t">${esc(x.l)}<em>${zl[x.z]}</em></div><div class="v">${esc(x.v)}<small>${esc(x.u)}</small></div>
-   <div class="sc"><span>Xác suất ${Math.round(x.p * 100)}%</span><span>CP ${fx(x.eq)}</span><span>TP ${fx(x.bd)}</span><span>Trọng số ${x.w}</span></div></summary>
+   <div class="sc"><span>Xác suất ${Math.round(x.p * 100)}%</span><span>CP ${fx(x.eq)}</span><span>TP ${fx(x.bd)}</span><span>Trọng số ${x.w}</span><span class="orgc">${orgN(x)}</span></div></summary>
    <div class="body"><div class="md">${esc(x.d)}</div><div class="mimp">${x.i.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
-   <div class="msrc">Nguồn: ${x.s.map(([a, u, d]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>, ${esc(d)}`).join("; ")}</div></div></details>`).join("") + `</div>`; }).join("");
+   ${x.o && x.o.length ? `<div class="msrc">Tổ chức nhắc tới: ${x.o.map(n => MAC.orgs[n] ? `<a href="${esc(MAC.orgs[n][0])}" target="_blank" rel="noopener">${esc(n)}</a> (${esc(MAC.orgs[n][1])})` : esc(n)).join(", ")}</div>` : ""}<div class="msrc">${x.s.length ? "Nguồn số liệu: " : ""}${x.s.map(([a, u, d]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>, ${esc(d)}`).join("; ")}</div></div></details>`).join("") + `</div>`; }).join("");
  $("mMiss").textContent = MAC.missing || "";
  ["bear","base","bull"].forEach(k => { document.querySelector(`[data-pr="${k}"]`).textContent = Math.round(pr[k] * 100) + "%"; document.querySelector(`[data-pb="${k}"]`).style.width = pr[k] * 100 + "%"; });
 }
