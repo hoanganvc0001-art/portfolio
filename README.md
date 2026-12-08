@@ -3,7 +3,7 @@
 Ứng dụng web soi chiếu xuyên thấu danh mục chứng chỉ quỹ mở: nhập số tiền ở từng quỹ, xem bạn thực sự đang nắm cổ phiếu, trái phiếu, tiền và từng mã nào.
 
 ## Tính năng
-- Bóc tách từng quỹ theo tỷ trọng cổ phiếu, trái phiếu, tiền; cộng gộp top 10 của mọi quỹ và tài sản tự nắm (cổ phiếu, trái phiếu, tiền gửi, vàng).
+- Bóc tách từng quỹ theo tỷ trọng cổ phiếu, trái phiếu, tiền; cộng gộp top 10 của mọi quỹ.
 - Biểu đồ tròn 15 mã lớn nhất, xem theo ngành, quỹ, loại tài sản; bấm để xem chi tiết.
 - Tổng quan đầu trang: vòng tròn tỷ lệ tài sản, tổng tiền và 3 điều cần biết.
 - Biểu đồ tổng tài sản qua các tháng, vẽ từ các mốc bạn tự lưu.

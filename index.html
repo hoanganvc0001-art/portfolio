@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio</title>
-<meta name="claude:search" content="Công cụ soi chiếu xuyên thấu danh mục chứng chỉ quỹ mở: nhập số tiền ở từng quỹ và tài sản ngoài quỹ, xem ngay tỷ trọng cổ phiếu, trái phiếu, tiền mặt và từng mã doanh nghiệp bạn gián tiếp nắm giữ. Gộp cả cổ phiếu tự mua, tiền gửi, vàng, cảnh báo khi một mã hay một ngành vượt ngưỡng. So sánh top 10 của quỹ giữa các tháng: mã mới vào, bị loại, tăng giảm tỷ trọng. Có biểu đồ tròn nhiều màu 15 mã lớn nhất, bấm xem từng mã, ngành, quỹ, loại tài sản, hồ sơ nhiều người, nhật ký các tháng và chỗ dán top 10 danh mục mới. Giao diện trắng tông xanh biển, biểu đồ thanh xếp chồng. Còn gọi là look-through portfolio, fund allocator.">
+<meta name="claude:search" content="Công cụ soi chiếu xuyên thấu danh mục chứng chỉ quỹ mở: nhập số tiền ở từng quỹ, xem ngay tỷ trọng cổ phiếu, trái phiếu, tiền mặt và từng mã doanh nghiệp bạn gián tiếp nắm giữ. Gộp cả cổ phiếu tự mua, tiền gửi, vàng, cảnh báo khi một mã hay một ngành vượt ngưỡng. So sánh top 10 của quỹ giữa các tháng: mã mới vào, bị loại, tăng giảm tỷ trọng. Có biểu đồ tròn nhiều màu 15 mã lớn nhất, bấm xem từng mã, ngành, quỹ, loại tài sản, hồ sơ nhiều người, nhật ký các tháng và chỗ dán top 10 danh mục mới. Giao diện trắng tông xanh biển, biểu đồ thanh xếp chồng. Còn gọi là look-through portfolio, fund allocator.">
 <meta name="theme-color" content="#042C53">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -54,11 +54,6 @@ section{padding:24px 0}
 .frow b{display:block;font-size:15px}.frow small{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frow input{width:100%;text-align:right;font-weight:600}
 .pct{text-align:right;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.3}.pct b{display:block;color:var(--ink);font-size:14px;white-space:nowrap}
-.ext{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
-.ext input,.ext select{width:100%;font-size:15px;padding:7px 8px}
-.ext .ev{grid-column:1/-1;font-size:13px;color:var(--sub)}
-.ext [data-k=sec]{grid-column:1/-1}.ext [data-k=qty]{grid-column:1}.ext [data-k=price]{grid-column:2/-1}
-.ext .x{min-height:40px;padding:0;font-size:18px}
 .alert{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin-top:18px}
 .alert h3{margin:0 0 6px;font-size:17px}
 .alert ul{margin:6px 0 0;padding-left:20px;font-size:14px}
@@ -265,10 +260,6 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <h2>Số tiền ở từng quỹ (triệu đồng)</h2>
     <p class="note" id="sampleNote"></p>
     <div id="inputs"></div>
-    <h2 style="margin-top:18px">Tài sản ngoài quỹ</h2>
-    <p class="note">Cổ phiếu tự mua, tiền gửi, vàng... Giá trị = số lượng × đơn giá. Tiền gửi: số lượng 1, đơn giá là số tiền.</p>
-    <div id="exts"></div>
-    <div class="acts" style="margin-top:4px"><button id="addExt">+ Thêm tài sản</button></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:14px 0 0">
     <div class="acts">
      <button class="pri" id="snapBtn">Lưu mốc tháng này</button>
@@ -280,7 +271,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    </div>
    <div class="pic">
     <h2>Tài sản thực tế sau khi bóc tách quỹ</h2>
-    <p class="note">Thanh lớn là cả danh mục. Mỗi dòng dưới là một quỹ hoặc phần ngoài quỹ, dài theo số tiền.</p>
+    <p class="note">Thanh lớn là cả danh mục. Mỗi dòng dưới là một quỹ, dài theo số tiền.</p>
     <div class="bigbar" id="bigbar"></div>
     <div class="legend"><span><i style="background:var(--st)"></i>Cổ phiếu</span><span><i style="background:var(--bd)"></i>Trái phiếu</span><span><i style="background:var(--cs)"></i>Tiền và tiền gửi</span><span id="lgGd"><i style="background:var(--gd)"></i>Vàng</span><span id="lgOt"><i style="background:var(--ot)"></i>Khác</span></div>
     <div id="fundBars"></div>
@@ -1046,11 +1037,6 @@ function calc() {
   if (amt > 0) f.h.forEach(h => add(h.t, h.s, h.k, amt*h.w/100, f.id));
  });
  const ex = {f:{id:OWN, name:"Ngoài quỹ", full:"Tài sản bạn tự nắm"}, amt:0, st:0, bd:0, cs:0, gd:0, ot:0, items:[]};
- (p.ext || []).forEach(e => {
-  const v = (+e.qty || 0) * (+e.price || 0); if (v <= 0) return;
-  const c = TYPES[e.type] ? TYPES[e.type][1] : "ot"; ex.amt += v; ex[c] += v; cls[c] += v; total += v; ex.items.push({...e, v, c});
-  if (e.type === "stock" || e.type === "bond") add((e.name || "?").toUpperCase(), e.sec || "Khác", e.type === "stock" ? "S" : "B", v, OWN);
- });
  if (ex.amt > 0) per.push(ex);
  const list = Object.values(map).map(o => ({...o, n:Object.keys(o.funds).length})).sort((x, y) => y.v - x.v);
  return {total, cls, known, list, per, ex};
@@ -1097,29 +1083,6 @@ function renderInputs() {
 }
 confirmBtn($("zeroBtn"), () => { P().amounts = {}; P().ext = []; P().sample = false; save(); renderAll(); });
 
-/* ---------- tài sản ngoài quỹ ---------- */
-function renderExt() {
- const ex = P().ext || [];
- $("exts").innerHTML = ex.length ? ex.map((e, i) => `<div class="ext" data-i="${i}">
-  <select data-k="type" aria-label="Loại tài sản">${Object.entries(TYPES).map(([k, [l]]) => `<option value="${k}" ${k === e.type ? "selected" : ""}>${l}</option>`).join("")}</select>
-  <input data-k="name" value="${esc(e.name)}" placeholder="${e.type === "stock" ? "Mã, ví dụ FPT" : "Tên"}" aria-label="Tên hoặc mã">
-  <button class="x ghost danger" data-del aria-label="Xóa tài sản" data-confirm="?">×</button>
-  ${e.type === "stock" || e.type === "bond" ? `<input data-k="sec" value="${esc(e.sec)}" placeholder="Ngành, ví dụ Ngân hàng" aria-label="Ngành" style="grid-column:1/3">` : ""}
-  <input data-k="qty" inputmode="decimal" value="${fmtN(e.qty)}" placeholder="Số lượng" aria-label="Số lượng">
-  <input data-k="price" inputmode="decimal" value="${fmtN(e.price)}" placeholder="Đơn giá (đ)" aria-label="Đơn giá">
-  <div class="ev" data-v></div></div>`).join("") : `<p class="note" style="padding:8px 0">Chưa có tài sản nào ngoài quỹ.</p>`;
- $("exts").querySelectorAll(".ext").forEach(row => {
-  const e = P().ext[+row.dataset.i];
-  row.querySelectorAll("[data-k]").forEach(inp => {
-   const k = inp.dataset.k;
-   if (k === "type") inp.onchange = () => { e.type = inp.value; save(); renderExt(); renderResults(); };
-   else { inp.oninput = () => { e[k] = (k === "qty" || k === "price") ? num(inp.value) : inp.value; P().sample = false; save(); renderResults(); };
-    if (k === "qty" || k === "price") inp.onblur = () => { inp.value = fmtN(e[k]); }; }
-  });
-  confirmBtn(row.querySelector("[data-del]"), () => { P().ext.splice(+row.dataset.i, 1); save(); renderExt(); renderResults(); });
- });
-}
-$("addExt").onclick = () => { P().ext = P().ext || []; P().ext.push({id:Date.now(), type:"stock", name:"", sec:"", qty:0, price:0}); save(); renderExt(); renderResults(); const l = $("exts").querySelectorAll("[data-k=name]"); if (l.length) l[l.length - 1].focus(); };
 
 /* ---------- tổng quan (vòng tròn + 3 điều cần biết) ---------- */
 const ICO = {
@@ -1153,14 +1116,13 @@ function renderResults() {
  const r = calc(), T = r.total, p = P(), C = r.cls;
  $("sampleNote").textContent = p.sample ? "Số tiền đang là ví dụ, hãy thay bằng số của bạn. Đơn vị: triệu đồng, ví dụ gõ 150 là 150 triệu, 1,5 là 1 triệu rưỡi." : "Đơn vị: triệu đồng (gõ 150 là 150 triệu, có thể gõ 1,5). App tự tính lại và tự lưu.";
  r.per.forEach(x => { const el = $("p-" + x.f.id); if (el) el.innerHTML = x.amt ? `<b>${pct(x.amt / T * 100, 0)}</b>` : ""; });
- $("exts").querySelectorAll(".ext").forEach(row => { const e = p.ext[+row.dataset.i]; const v = (+e.qty || 0) * (+e.price || 0); row.querySelector("[data-v]").textContent = v ? `= ${vnd(v)} · ${pct(v / T * 100)} danh mục` : ""; });
  const P100 = k => T ? C[k] / T * 100 : 0;
  $("lgGd").classList.toggle("hide", !C.gd); $("lgOt").classList.toggle("hide", !C.ot);
  $("bigbar").innerHTML = T ? CLS.map(([k, l]) => { const v = P100(k); return v > 0 ? `<div class="seg s-${k}" style="width:${v}%" title="${l} ${pct(v)}">${v >= 9 ? pct(v, 0) : ""}</div>` : ""; }).join("") : `<div class="empty" style="flex:1">Chưa có tài sản nào</div>`;
  const maxA = Math.max(1, ...r.per.map(x => x.amt));
  $("fundBars").innerHTML = r.per.map(x => { const a = x.amt || 1;
   return `<div class="fund"><div class="lab">${esc(x.f.name)}</div><div class="minibar"><div style="width:${x.amt / maxA * 100}%;display:flex">${CLS.map(([k]) => `<div style="width:${x[k] / a * 100}%;background:var(--${k})"></div>`).join("")}</div></div><div class="val">${short(x.amt)}</div></div>`; }).join("");
- $("kpis").innerHTML = [["Tổng giá trị", vnd(T), "", "var(--line)"], ...CLS.filter(([k]) => k === "st" || k === "bd" || k === "cs" || C[k] > 0).map(([k, l, c]) => [l, short(C[k]), pct(P100(k)), c])]
+ $("kpis").innerHTML = [["Tổng giá trị", short(T), "", "var(--line)"], ...CLS.filter(([k]) => k === "st" || k === "bd" || k === "cs" || C[k] > 0).map(([k, l, c]) => [l, short(C[k]), pct(P100(k)), c])]
   .map(([k, v, d, c]) => `<div class="kpi" style="border-color:${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
 
  const sec = {}; r.list.forEach(h => { const o = sec[h.s] || (sec[h.s] = {label:h.s, v:0, tk:[]}); o.v += h.v; o.tk.push(h); });
@@ -1399,7 +1361,7 @@ function showTab(t) {
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
-function renderAll() { fixActive(); renderProfiles(); renderInputs(); renderExt(); renderResults(); renderHist(); renderCmp(); renderMtx();
+function renderAll() { fixActive(); renderProfiles(); renderInputs(); renderResults(); renderHist(); renderCmp(); renderMtx();
  $("saveNote").textContent = docRef && remoteRead ? "Dữ liệu tự lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn thấy. Bản sao lưu dùng để cất giữ thêm." : "Dữ liệu chỉ lưu trên trình duyệt của máy này, máy khác không thấy. Hãy tải file sao lưu định kỳ để không mất, và mở file đó trên máy khác để chuyển dữ liệu."; }
 renderAll();
 if (synced) { save(); toast("Đã nạp dữ liệu quỹ mới nhất (" + DEF.ver + ")"); synced = false; }
