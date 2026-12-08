@@ -8,9 +8,9 @@
 - Tổng quan đầu trang: vòng tròn tỷ lệ tài sản, tổng tiền và 3 điều cần biết.
 - Biểu đồ tổng tài sản qua các tháng, vẽ từ các mốc bạn tự lưu.
 - Hai vòng tròn trùng nhau (cuối trang): chọn 2 quỹ để xem phần danh mục cùng nắm và các mã chung, kèm xếp hạng mọi cặp quỹ.
-- Tab Bối cảnh vĩ mô: chỉ số thế giới và Việt Nam có nguồn, 3 kịch bản 12 tháng, gợi ý phân bổ theo 3 khẩu vị rủi ro, so với danh mục hiện tại và mức giảm có thể có. Chỉ để tham khảo.
+- Tab Vĩ mô: chỉ số thế giới và Việt Nam có nguồn, chia 3 cột xanh/vàng/đỏ, chấm điểm trọng số × xác suất × tác động ra kết luận, 3 kịch bản 12 tháng, gợi ý phân bổ theo 3 khẩu vị rủi ro, so với danh mục hiện tại và mức giảm có thể có. Chỉ để tham khảo.
 - So sánh top 10 của từng quỹ giữa các kỳ: biểu đồ đường dốc, mã mới vào, bị loại, tăng, giảm.
-- Nhiều hồ sơ, nhật ký theo tháng, sao lưu ra file (cuối tab Nhật ký).
+- Nhật ký theo tháng, sao lưu ra file (cuối tab Nhật ký).
 
 ## Dữ liệu
 - Dữ liệu quỹ mặc định nằm trong khối `<script id="fund-data">` của `index.html`. Đổi `ver` thì app tự áp dữ liệu mới cho người dùng.
