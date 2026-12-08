@@ -141,6 +141,34 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .crow .nums{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cash{margin-top:12px;font-size:14px}
 @media(max-width:600px){.crow{grid-template-columns:72px minmax(0,1fr) 92px}.crow .st{grid-column:1/-1}}
+.nwsec{padding-bottom:0}
+.nwk{display:flex;flex-wrap:wrap;gap:10px 32px;margin:12px 0 4px}
+.nwk .v{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.1;white-space:nowrap}
+.nwk .k{font-size:13px;color:var(--sub)}
+.pos{color:#3E9B4F}.neg{color:#D64545}
+.nwfig{position:relative;height:260px;margin-top:6px}.nwfig svg{position:absolute;inset:0;width:100%;height:100%}
+.mtx{overflow-x:auto;margin-top:14px}
+.mtx table{border-collapse:separate;border-spacing:4px;font-size:14px;width:auto}
+.mtx th{font-weight:700;padding:4px 8px;text-align:center;white-space:nowrap;border:0;color:var(--ink)}
+.mtx td{min-width:84px;height:56px;text-align:center;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums;border:0}
+.mtx td small{display:block;font-weight:400;font-size:12px}
+.xread{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:14px}
+.xread div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.ftabs button{border-radius:99px;min-height:40px}
+.ftabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ftabs button:disabled{opacity:.5;cursor:default}
+.xsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.xsum div{border-radius:12px;padding:10px 12px;color:#fff}
+.xsum b{display:block;font-size:26px;line-height:1.1}.xsum span{font-size:13px}
+.xsum .s-new{background:#3E9B4F}.xsum .s-out{background:#D64545}.xsum .s-up{background:#185FA5}.xsum .s-dn{background:#E5A029;color:#1a1a1a}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.slope{position:relative;height:440px}.slope svg{position:absolute;inset:0;width:100%;height:100%}
+.lists h3{font-size:15px;margin:12px 0 6px}.lists h3:first-child{margin-top:0}
+.xchip{display:inline-block;border-radius:99px;padding:3px 10px;margin:0 6px 6px 0;font-size:14px;font-weight:600;color:#fff}
+.xchip small{font-weight:400;opacity:.9}
+.x-new{background:#3E9B4F}.x-out{background:#D64545}.x-up{background:#185FA5}.x-dn{background:#E5A029;color:#1a1a1a}.x-eq{background:#9AA5B1;color:#1a1a1a}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.xsum{grid-template-columns:repeat(2,minmax(0,1fr))}.slope{height:400px}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw}
 #toast.on{opacity:1}
 @media(max-width:900px){.main,.two,.fcard{grid-template-columns:minmax(0,1fr)}.pic{order:-1}.pie{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.pdet{grid-column:1/-1}}
@@ -174,13 +202,18 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <button role="tab" data-tab="dash" aria-selected="true">Danh mục</button>
    <button role="tab" data-tab="cmp" aria-selected="false">So sánh top 10</button>
    <button role="tab" data-tab="hist" aria-selected="false">Nhật ký các tháng</button>
-   <button role="tab" data-tab="data" aria-selected="false">Dữ liệu quỹ</button>
   </nav>
  </div>
 </header>
 
 <main class="wrap">
  <div id="v-dash">
+  <section class="nwsec">
+   <h2>Tổng tài sản qua các tháng</h2>
+   <p class="note">Vẽ từ các mốc bạn bấm "Lưu mốc tháng này". Chạm vào chấm để xem số tháng đó.</p>
+   <div class="nwk" id="nwK"></div>
+   <div class="nwfig" id="nwBox"><svg id="nw" role="img" aria-label="Biểu đồ tổng tài sản theo tháng"></svg></div>
+  </section>
   <section class="main">
    <div class="panel">
     <h2>Số tiền ở từng quỹ (triệu đồng)</h2>
@@ -222,6 +255,13 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </section>
 
   <section>
+   <h2>Các quỹ trùng nhau bao nhiêu?</h2>
+   <p class="note">Mỗi ô là phần danh mục hai quỹ cùng nắm (cộng phần nhỏ hơn của từng mã chung, tính trên top 10 công bố). Ô càng đậm càng trùng nhiều. Số nhỏ là số mã chung.</p>
+   <div class="mtx"><table id="mtx"></table></div>
+   <div class="xread" id="mtxRead"></div>
+  </section>
+
+  <section>
    <h2>Điều đáng chú ý</h2>
    <ul class="ins" id="ins"></ul>
   </section>
@@ -240,12 +280,15 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
  <div id="v-cmp" class="hide">
   <section>
-   <h2>Quỹ đổi gì trong top 10?</h2>
-   <p class="note" id="cmpNote"></p>
-   <div class="ccards" id="cmpCards"></div>
-   <div class="cmphead"><h2 id="cmpTitle" style="margin:0"></h2><label class="note">So với kỳ <select id="cmpPrev"></select></label></div>
-   <div class="legend" style="margin:8px 0 4px"><span><i class="cdot new"></i>Mã mới vào</span><span><i class="cdot out"></i>Bị loại ra</span><span><i class="cdot up"></i>Tăng tỷ trọng</span><span><i class="cdot dn"></i>Giảm tỷ trọng</span><span><i class="cdot eq"></i>Gần như giữ nguyên</span></div>
-   <div id="cmpBody"></div>
+   <h2 id="cmpH">Quỹ đổi gì trong top 10?</h2>
+   <div class="ftabs" id="ftabs"></div>
+   <p class="note" id="cmpPrevWrap">So với kỳ <select id="cmpPrev"></select></p>
+   <div class="xsum" id="xsum"></div>
+   <div class="cols">
+    <div><div class="slope"><svg id="slope" role="img" aria-label="Biểu đồ so sánh top 10 hai kỳ"></svg></div><p class="note">Trái là kỳ trước, phải là kỳ này, xếp theo tỷ trọng. Xanh lá là mã mới vào, đỏ là bị loại, xanh dương là tăng, cam là giảm, xám là gần như giữ nguyên.</p></div>
+    <div class="lists" id="lists"></div>
+   </div>
+   <p class="note" id="cmpSrc" style="margin-top:12px"></p>
   </section>
  </div>
 
@@ -257,20 +300,6 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <div class="hlab" id="histLab"></div>
    <div id="histList" style="margin-top:12px"></div>
   </section>
- </div>
-
- <div id="v-data" class="hide">
-  <section>
-   <h2>Tỷ trọng tài sản và top 10 của từng quỹ</h2>
-   <p class="note" id="srcNote"></p>
-   <p class="note">Khi dán top 10 mới, hãy đổi ô "Kỳ báo cáo" (ví dụ T12/2026). Bộ cũ sẽ tự lưu lại để so sánh ở tab So sánh top 10.</p>
-   <p class="note">Mỗi dòng một mã theo dạng: Mã, ngành, tỷ trọng %. Ví dụ "HPG Vật liệu xây dựng 8,74%". Mã dài từ 6 ký tự và có chữ số được hiểu là trái phiếu.</p>
-   <div id="fundsEdit" style="margin-top:16px"></div>
-   <div class="acts">
-    <button id="addFund">+ Thêm quỹ</button>
-    <button id="restore" data-confirm="Bấm lần nữa: dữ liệu quỹ về mặc định">Khôi phục dữ liệu mặc định</button>
-   </div>
-  </section>
   <section>
    <h2>Sao lưu</h2>
    <p class="note" id="saveNote"></p>
@@ -278,6 +307,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <textarea id="io" rows="6" style="margin-top:10px" placeholder="Dán bản sao lưu vào đây rồi bấm Nạp"></textarea>
   </section>
  </div>
+
 </main>
 <div id="toast" role="status"></div>
 
@@ -1121,40 +1151,104 @@ function renderPie(r, sl) {
 function sortedSec(r) { const sec = {}; r.list.forEach(h => { const o = sec[h.s] || (sec[h.s] = {label:h.s, v:0, tk:[]}); o.v += h.v; o.tk.push(h); }); return Object.values(sec).sort((a, b) => b.v - a.v); }
 document.querySelectorAll("#pieMode button").forEach(b => b.onclick = () => { pieMode = b.dataset.m; pieSel = 0; document.querySelectorAll("#pieMode button").forEach(x => x.setAttribute("aria-pressed", x === b)); const rr = calc(); renderPie(rr, sortedSec(rr)); });
 
+/* ---------- tổng tài sản qua các tháng ---------- */
+const trv = n => (n / 1e6).toLocaleString("vi-VN", {maximumFractionDigits:1}) + " tr";
+let nwSel = -1;
+function renderNW() {
+ const pts = [...(P().hist || [])].reverse().map(h => [h.label, h.total]), svg = $("nw");
+ if (pts.length < 2) {
+  $("nwK").innerHTML = pts.length ? `<div><div class="k">Mốc đã lưu</div><div class="v">${trv(pts[0][1])}</div></div>` : "";
+  svg.innerHTML = ""; $("nwBox").style.height = "auto";
+  $("nwBox").innerHTML = `<div class="empty">${pts.length ? "Mới có 1 mốc. Lưu thêm mốc ở tháng sau để thấy biểu đồ." : "Chưa có mốc nào. Nhập số tiền rồi bấm \"Lưu mốc tháng này\" mỗi tháng để thấy tài sản thay đổi ra sao."}</div><svg id="nw"></svg>`;
+  return;
+ }
+ if (!$("nw").parentNode.classList.contains("nwfig") || $("nwBox").querySelector(".empty")) { $("nwBox").style.height = ""; $("nwBox").innerHTML = `<svg id="nw" role="img" aria-label="Biểu đồ tổng tài sản theo tháng"></svg>`; nwRO.disconnect(); nwRO.observe($("nw")); }
+ const last = pts[pts.length - 1][1], prev = pts[pts.length - 2][1], first = pts[0][1];
+ const chg = (a, b) => `${a >= b ? "+" : "−"}${trv(Math.abs(a - b))} (${a >= b ? "+" : "−"}${pct(b ? Math.abs(a - b) / b * 100 : 0)})`;
+ $("nwK").innerHTML = [["Mốc mới nhất", trv(last), ""], ["So với mốc trước", chg(last, prev), last >= prev ? "pos" : "neg"], ["Từ mốc đầu tiên", chg(last, first), last >= first ? "pos" : "neg"]]
+  .map(([k, v, c]) => `<div><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`).join("");
+ drawNW(pts);
+}
+function drawNW(pts) {
+ pts = pts || [...(P().hist || [])].reverse().map(h => [h.label, h.total]);
+ const svg = $("nw"); if (!svg || pts.length < 2) return;
+ const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+ const L = 52, R = 24, T = 34, B = 30, vals = pts.map(x => x[1]);
+ let lo = Math.min(...vals), hi = Math.max(...vals); const span = Math.max(hi - lo, hi * .05, 1e6);
+ const step = [1e6, 2e6, 5e6, 1e7, 2e7, 5e7, 1e8, 2e8, 5e8, 1e9, 2e9, 5e9].find(s => span / s <= 5) || 1e10;
+ lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi === lo) hi = lo + step;
+ if (nwSel < 0 || nwSel >= pts.length) nwSel = pts.length - 1;
+ const x = i => L + i * (W - L - R) / (pts.length - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+ let g = ""; for (let v = lo; v <= hi + 1; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-opacity=".5"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--sub)">${(v / 1e6).toLocaleString("vi-VN")}</text>`;
+ const xy = pts.map((p, i) => x(i) + "," + y(p[1]));
+ const every = W < 520 ? Math.ceil(pts.length / 4) : Math.ceil(pts.length / 10);
+ const s = pts[nwSel];
+ svg.innerHTML = g + `<path d="M${x(0)},${y(lo)} L${xy.join(" L")} L${x(pts.length - 1)},${y(lo)}Z" fill="#378ADD" opacity=".12"/><polyline points="${xy.join(" ")}" fill="none" stroke="#185FA5" stroke-width="3"/>` +
+  pts.map((p, i) => `${i % every === 0 || i === pts.length - 1 ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--sub)">${esc(p[0].replace(/^Tháng /, "T"))}</text>` : ""}<circle data-i="${i}" cx="${x(i)}" cy="${y(p[1])}" r="${i === nwSel ? 7 : 5}" fill="${i === nwSel ? "var(--ink)" : "var(--bg)"}" stroke="var(--ink)" stroke-width="2" style="cursor:pointer"/>`).join("") +
+  `<text x="${Math.min(Math.max(x(nwSel), L + 60), W - R - 60)}" y="${y(s[1]) - 14}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc(s[0])}: ${trv(s[1])}</text><text x="${L}" y="14" font-size="12" fill="var(--sub)">triệu đồng</text>`;
+ svg.querySelectorAll("circle").forEach(c => c.onclick = () => { nwSel = +c.dataset.i; drawNW(); });
+}
+const nwRO = new ResizeObserver(() => drawNW()); nwRO.observe($("nw"));
+
+/* ---------- ma trận trùng lặp ---------- */
+function renderMtx() {
+ const F = S.funds.filter(f => f.h.length), Wt = f => Object.fromEntries(f.h.map(h => [h.t, h.w]));
+ const ov = (a, b) => { const wa = Wt(a), wb = Wt(b); let s = 0, n = 0; for (const t in wa) if (wb[t]) { s += Math.min(wa[t], wb[t]); n++; } return [s, n]; };
+ const shade = v => { const t = Math.min(v / 40, 1), c = [[230, 241, 251], [4, 44, 83]]; return "rgb(" + c[0].map((x, i) => Math.round(x + (c[1][i] - x) * t)) + ")"; };
+ if (F.length < 2) { $("mtx").innerHTML = ""; $("mtxRead").innerHTML = `<div>Cần ít nhất 2 quỹ có dữ liệu top 10.</div>`; return; }
+ $("mtx").innerHTML = "<tr><th></th>" + F.map(f => `<th>${esc(f.name)}</th>`).join("") + "</tr>" + F.map(a => `<tr><th>${esc(a.name)}</th>` + F.map(b => { if (a === b) return `<td style="background:#f3f6f9;color:#9AA5B1">–</td>`; const [v, n] = ov(a, b); return `<td style="background:${shade(v)};color:${v > 18 ? "#fff" : "#042C53"}">${pct(v, 0)}<small>${n} mã chung</small></td>`; }).join("") + "</tr>").join("");
+ const pairs = []; F.forEach((a, i) => F.slice(i + 1).forEach(b => pairs.push([a.name, b.name, ...ov(a, b)]))); pairs.sort((p, q) => q[2] - p[2]);
+ const t = pairs[0], none = pairs.filter(p => p[3] === 0);
+ $("mtxRead").innerHTML = `<div><b>Trùng nhiều nhất:</b> ${esc(t[0])} và ${esc(t[1])}, ${pct(t[2], 0)} danh mục giống nhau (${t[3]} mã chung). Cầm cả hai gần giống cầm thêm một phần của cùng một quỹ.</div>` +
+  `<div><b>Bổ sung tốt cho nhau:</b> ${none.length ? none.map(p => esc(p[0]) + " và " + esc(p[1])).join(", ") + " không có mã chung nào." : "không có cặp nào hoàn toàn khác nhau."}</div>` +
+  `<div><b>Lưu ý:</b> chỉ tính trên top 10 công bố (khoảng 50–80% mỗi quỹ), nên mức trùng thật có thể cao hơn.</div>`;
+}
+
 /* ---------- so sánh top 10 giữa các kỳ ---------- */
 let cmpFund = null, cmpPrevIdx = 0;
+const XST = {new:["Mới vào", "x-new", "#3E9B4F"], out:["Bị loại", "x-out", "#D64545"], up:["Tăng", "x-up", "#185FA5"], dn:["Giảm", "x-dn", "#E5A029"], eq:["Giữ nguyên", "x-eq", "#9AA5B1"]};
 function diffTop(cur, prev) {
- const m = {}; prev.forEach(h => m[h.t] = {t:h.t, s:h.s, a:h.w, b:0});
- cur.forEach(h => { const o = m[h.t] || (m[h.t] = {t:h.t, s:h.s, a:0, b:0}); o.b = h.w; o.s = h.s; });
- return Object.values(m).map(o => ({...o, st:!o.a ? "new" : !o.b ? "out" : o.b - o.a >= .3 ? "up" : o.a - o.b >= .3 ? "dn" : "eq"}))
-  .sort((x, y) => (x.st === "out") - (y.st === "out") || y.b - x.b || y.a - x.a);
+ const m = {}; prev.forEach(h => m[h.t] = {t:h.t, a:h.w, b:0}); cur.forEach(h => { (m[h.t] = m[h.t] || {t:h.t, a:0, b:0}).b = h.w; });
+ return Object.values(m).map(o => ({...o, st:!o.a ? "new" : !o.b ? "out" : o.b - o.a >= .3 ? "up" : o.a - o.b >= .3 ? "dn" : "eq"}));
 }
-const ST = {new:"Mới vào", out:"Bị loại", up:"Tăng", dn:"Giảm", eq:"Giữ nguyên"};
 function renderCmp() {
- $("cmpNote").textContent = "Mỗi thẻ là một quỹ: số mã mới vào và bị loại so với kỳ trước. Bấm thẻ để xem chi tiết. " + (DEF.histSrc || "");
- const withH = S.funds.filter(f => (f.hist || []).length);
- if (!cmpFund || !S.funds.some(f => f.id === cmpFund)) cmpFund = (withH[0] || S.funds[0] || {}).id;
- $("cmpCards").innerHTML = S.funds.map(f => { const pv = (f.hist || [])[0];
-  if (!pv) return `<button data-id="${esc(f.id)}" aria-pressed="${f.id === cmpFund}"><b>${esc(f.name)}</b><span>Kỳ ${esc(f.asOf || "?")}. Chưa có kỳ trước để so sánh.</span></button>`;
-  const d = diffTop(f.h, pv.h), c = k => d.filter(x => x.st === k).length;
-  return `<button data-id="${esc(f.id)}" aria-pressed="${f.id === cmpFund}"><b>${esc(f.name)}</b><span>${esc(pv.asOf)} → ${esc(f.asOf || "?")}</span><span><i class="cdot new"></i>${c("new")} mới · <i class="cdot out"></i>${c("out")} loại · <i class="cdot up"></i>${c("up")} tăng · <i class="cdot dn"></i>${c("dn")} giảm</span></button>`; }).join("");
- $("cmpCards").querySelectorAll("button").forEach(b => b.onclick = () => { cmpFund = b.dataset.id; cmpPrevIdx = 0; renderCmp(); });
- const f = S.funds.find(x => x.id === cmpFund); if (!f) { $("cmpBody").innerHTML = ""; return; }
- const hist = f.hist || [];
+ if (!cmpFund || !S.funds.some(f => f.id === cmpFund)) cmpFund = (S.funds.find(f => (f.hist || []).length) || S.funds[0] || {}).id;
+ $("ftabs").innerHTML = S.funds.map(f => `<button data-id="${esc(f.id)}" aria-pressed="${f.id === cmpFund}"${(f.hist || []).length ? "" : " disabled"}>${esc(f.name)}${(f.hist || []).length ? "" : " · chưa có kỳ trước"}</button>`).join("");
+ $("ftabs").querySelectorAll("button").forEach(b => b.onclick = () => { cmpFund = b.dataset.id; cmpPrevIdx = 0; renderCmp(); });
+ const f = S.funds.find(x => x.id === cmpFund), hist = f ? f.hist || [] : [];
  $("cmpPrev").innerHTML = hist.map((x, i) => `<option value="${i}" ${i === cmpPrevIdx ? "selected" : ""}>${esc(x.asOf)}</option>`).join("");
- $("cmpPrev").disabled = !hist.length;
- $("cmpTitle").textContent = `${f.name}: kỳ ${f.asOf || "?"}`;
- const pv = hist[cmpPrevIdx];
- if (!pv) { $("cmpBody").innerHTML = `<div class="empty">Chưa có kỳ trước của ${esc(f.name)}. Khi bạn dán top 10 kỳ mới ở tab Dữ liệu quỹ (hoặc lịch cập nhật hằng tháng chạy), bộ hiện tại sẽ được giữ lại làm kỳ trước.</div>`; return; }
- const d = diffTop(f.h, pv.h), mx = Math.max(1, ...d.map(x => Math.max(x.a, x.b)));
- const C = {new:"#5BAA4A", out:"#D64545", up:"#185FA5", dn:"#E5A029", eq:"#9AA5B1"};
- $("cmpBody").innerHTML = d.map(x => { const pa = x.a / mx * 100, pb = x.b / mx * 100, lo = Math.min(pa, pb), hi = Math.max(pa, pb);
-  return `<div class="crow"><div class="tk">${esc(x.t)}<small title="${esc(x.s)}">${esc(x.s)}</small></div>
-  <div class="track"><div class="ln" style="left:${x.a && x.b ? lo : 0}%;width:${x.a && x.b ? hi - lo : (x.a ? pa : pb)}%;background:${C[x.st]};opacity:${x.a && x.b ? 1 : .35}"></div>${x.a ? `<div class="d p" style="left:${pa}%" title="${esc(pv.asOf)}: ${pct(x.a)}"></div>` : ""}${x.b ? `<div class="d" style="left:${pb}%;background:${C[x.st]}" title="${esc(f.asOf || "")}: ${pct(x.b)}"></div>` : ""}</div>
-  <div class="nums">${x.a ? pct(x.a) : "–"} → <b>${x.b ? pct(x.b) : "–"}</b></div><div class="st"><span class="chip ${x.st}">${ST[x.st]}${x.a && x.b && x.st !== "eq" ? " " + (x.b > x.a ? "+" : "") + (x.b - x.a).toLocaleString("vi-VN", {maximumFractionDigits:2}) : ""}</span></div></div>`; }).join("") +
-  `<p class="note" style="margin-top:8px">Chấm rỗng là kỳ ${esc(pv.asOf)}, chấm màu là kỳ ${esc(f.asOf || "")}. Đơn vị: % tài sản quỹ.${pv.src ? " Nguồn kỳ trước: " + esc(pv.src) + "." : ""}</p>` +
-  `<p class="cash">Cổ phiếu ${pct(pv.mix.st)} → <b>${pct(f.mix.st)}</b> · Trái phiếu ${pct(pv.mix.bd)} → <b>${pct(f.mix.bd)}</b> · Tiền ${pct(pv.mix.cs)} → <b>${pct(f.mix.cs)}</b>. Top 10 cộng ${pct(pv.h.reduce((a, h) => a + h.w, 0))} → <b>${pct(f.h.reduce((a, h) => a + h.w, 0))}</b>.</p>`;
+ $("cmpPrevWrap").classList.toggle("hide", hist.length < 2);
+ const p = hist[cmpPrevIdx];
+ if (!f || !p) { $("cmpH").textContent = "Quỹ đổi gì trong top 10?"; $("xsum").innerHTML = ""; $("lists").innerHTML = ""; $("slope").innerHTML = ""; $("cmpSrc").textContent = "Chưa có quỹ nào có kỳ trước để so sánh. Khi có báo cáo kỳ mới, bộ cũ sẽ được giữ lại để so sánh."; return; }
+ const d = diffTop(f.h, p.h), c = k => d.filter(x => x.st === k);
+ $("cmpH").textContent = `Quỹ ${f.name} đổi gì trong top 10? (${p.asOf} → ${f.asOf || "?"})`;
+ $("xsum").innerHTML = ["new", "out", "up", "dn"].map(k => `<div class="s-${k}"><b>${c(k).length}</b><span>${XST[k][0]}</span></div>`).join("");
+ const ch = (x, k) => `<span class="xchip ${XST[k][1]}">${esc(x.t)} <small>${k === "new" ? pct(x.b) : k === "out" ? pct(x.a) : pct(x.a) + " → " + pct(x.b)}</small></span>`;
+ $("lists").innerHTML = [["new", "Mới vào top 10"], ["out", "Bị loại khỏi top 10"], ["up", "Tăng tỷ trọng"], ["dn", "Giảm tỷ trọng"], ["eq", "Gần như giữ nguyên"]].filter(([k]) => c(k).length)
+  .map(([k, l]) => `<h3>${l}</h3>` + c(k).sort((a, b) => (b.b || b.a) - (a.b || a.a)).map(x => ch(x, k)).join("")).join("") +
+  `<p style="font-size:14px;margin-top:10px">Cổ phiếu ${pct(p.mix.st)} → <b>${pct(f.mix.st)}</b> · Trái phiếu ${pct(p.mix.bd)} → <b>${pct(f.mix.bd)}</b> · Tiền ${pct(p.mix.cs)} → <b>${pct(f.mix.cs)}</b></p>`;
+ $("cmpSrc").textContent = p.src ? "Nguồn kỳ " + p.asOf + ": " + p.src + "." : "";
+ drawSlope();
 }
+function drawSlope() {
+ const f = S.funds.find(x => x.id === cmpFund), p = f && (f.hist || [])[cmpPrevIdx], sv = $("slope");
+ if (!f || !p) return; const W = sv.clientWidth, H = sv.clientHeight; if (!W) return;
+ const d = diffTop(f.h, p.h), st = t => (d.find(x => x.t === t) || {st:"eq"}).st;
+ const padT = 34, padB = 12, side = Math.min(120, Math.max(86, W * .24)), xl = side, xr = W - side;
+ const Lh = [...p.h].sort((a, b) => b.w - a.w), Rh = [...f.h].sort((a, b) => b.w - a.w);
+ const yy = (n, i) => padT + (n > 1 ? i * (H - padT - padB) / (n - 1) : 0);
+ const li = Object.fromEntries(Lh.map((h, i) => [h.t, i])), ri = Object.fromEntries(Rh.map((h, i) => [h.t, i]));
+ const yL = t => yy(Lh.length, li[t]), yR = t => yy(Rh.length, ri[t]), mid = (xr - xl) * .28;
+ let g = `<text x="${xl}" y="16" text-anchor="end" font-size="14" font-weight="700" fill="var(--sub)">${esc(p.asOf)}</text><text x="${xr}" y="16" font-size="14" font-weight="700" fill="var(--sub)">${esc(f.asOf || "")}</text>`;
+ d.forEach(x => { const col = XST[x.st][2];
+  if (x.a && x.b) g += `<line x1="${xl}" y1="${yL(x.t)}" x2="${xr}" y2="${yR(x.t)}" stroke="${col}" stroke-width="${x.st === "eq" ? 2 : 3.5}" opacity="${x.st === "eq" ? .55 : 1}"/>`;
+  else if (x.a) g += `<line x1="${xl}" y1="${yL(x.t)}" x2="${xl + mid}" y2="${yL(x.t)}" stroke="${col}" stroke-width="3" stroke-dasharray="5 4"/><text x="${xl + mid + 6}" y="${yL(x.t) + 4}" font-size="12" fill="${col}">bị loại</text>`;
+  else g += `<line x1="${xr - mid}" y1="${yR(x.t)}" x2="${xr}" y2="${yR(x.t)}" stroke="${col}" stroke-width="3"/><text x="${xr - mid - 6}" y="${yR(x.t) + 4}" text-anchor="end" font-size="12" fill="${col}">mới</text>`; });
+ g += Lh.map(h => `<circle cx="${xl}" cy="${yL(h.t)}" r="5" fill="${XST[st(h.t)][2]}"/><text x="${xl - 10}" y="${yL(h.t) + 4}" text-anchor="end" font-size="13" fill="var(--ink)"${st(h.t) === "out" ? ' opacity=".65"' : ""}><tspan font-weight="700">${esc(h.t)}</tspan> ${pct(h.w)}</text>`).join("");
+ g += Rh.map(h => `<circle cx="${xr}" cy="${yR(h.t)}" r="5" fill="${XST[st(h.t)][2]}"/><text x="${xr + 10}" y="${yR(h.t) + 4}" font-size="13" fill="var(--ink)"><tspan font-weight="700">${esc(h.t)}</tspan> ${pct(h.w)}</text>`).join("");
+ sv.innerHTML = g;
+}
+const slopeRO = new ResizeObserver(drawSlope); slopeRO.observe($("slope"));
 $("cmpPrev").onchange = e => { cmpPrevIdx = +e.target.value; renderCmp(); };
 
 /* ---------- nhật ký ---------- */
@@ -1171,6 +1265,7 @@ $("snapOk").onclick = () => {
 };
 $("snapName").onkeydown = e => { if (e.key === "Enter") $("snapOk").click(); };
 function renderHist() {
+ renderNW();
  const h = P().hist || [];
  if (!h.length) { $("histChart").innerHTML = ""; $("histLab").innerHTML = ""; $("histList").innerHTML = `<div class="empty">Hồ sơ "${esc(S.active)}" chưa có mốc nào. Bấm "Lưu mốc tháng này" ở tab Danh mục.</div>`; return; }
  const asc = [...h].reverse(), mx = Math.max(...asc.map(s => s.total), 1);
@@ -1184,47 +1279,6 @@ function renderHist() {
  $("histList").querySelectorAll("[data-del]").forEach(b => confirmBtn(b, () => { P().hist = P().hist.filter(x => x.id != b.dataset.del); save(); renderHist(); }));
 }
 
-/* ---------- dữ liệu quỹ ---------- */
-const fmtH = f => f.h.map(h => `${h.t} ${h.s} ${String(h.w).replace(".", ",")}%`).join("\n");
-function parseH(txt) {
- return txt.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
-  const m = l.match(/(\d+(?:[.,]\d+)?)\s*%?\s*$/); if (!m) return null;
-  const parts = l.slice(0, m.index).trim().split(/[\s\t]+/), t = (parts[0] || "").toUpperCase();
-  if (!t) return null;
-  return {t, s:parts.slice(1).join(" ") || "Khác", w:parseFloat(m[1].replace(",", ".")), k:t.length >= 6 && /\d/.test(t) ? "B" : "S"};
- }).filter(Boolean);
-}
-function renderFunds() {
- $("srcNote").textContent = DEF.holdingsSrc + ` Bản dữ liệu ${DEF.ver}.`;
- $("fundsEdit").innerHTML = S.funds.map((f, i) => { const sum = f.mix.st + f.mix.bd + f.mix.cs;
-  return `<div class="panel fcard" data-i="${i}"><div>
-  <label for="fn${i}">Mã quỹ</label><input class="w" id="fn${i}" data-k="name" value="${esc(f.name)}">
-  <label for="ff${i}">Tên đầy đủ</label><input class="w" id="ff${i}" data-k="full" value="${esc(f.full)}">
-  <label for="fa${i}">Kỳ báo cáo của top 10 bên phải</label><input class="w" id="fa${i}" data-k="asOf" value="${esc(f.asOf || "")}" placeholder="T12/2026">
-  <label>Cổ phiếu / Trái phiếu / Tiền (%)</label><div class="mix"><input type="number" data-m="st" value="${f.mix.st}" aria-label="Cổ phiếu %"><input type="number" data-m="bd" value="${f.mix.bd}" aria-label="Trái phiếu %"><input type="number" data-m="cs" value="${f.mix.cs}" aria-label="Tiền %"></div>
-  <div class="warn">${Math.abs(sum - 100) > .05 ? "Tổng đang là " + pct(sum) + ", nên bằng 100%" : ""}</div>
-  <div class="acts"><button class="pri" data-apply>Áp dụng</button><button class="ghost danger" data-rm data-confirm="Bấm lần nữa để bỏ quỹ">Bỏ quỹ này</button></div></div>
-  <div><label for="fh${i}">Top 10 danh mục (${f.h.length} mã, cộng ${pct(f.h.reduce((a, h) => a + h.w, 0))})</label><textarea id="fh${i}" rows="13">${esc(fmtH(f))}</textarea></div></div>`; }).join("");
- $("fundsEdit").querySelectorAll(".fcard").forEach(c => {
-  const f = S.funds[+c.dataset.i];
-  c.querySelector("[data-apply]").onclick = () => {
-   f.name = c.querySelector("[data-k=name]").value.trim() || f.name;
-   f.full = c.querySelector("[data-k=full]").value.trim();
-   const h = parseH(c.querySelector("textarea").value), asOf = c.querySelector("[data-k=asOf]").value.trim();
-   const oldMix = clone(f.mix);
-   c.querySelectorAll("[data-m]").forEach(x => f.mix[x.dataset.m] = parseFloat(x.value) || 0);
-   if (h.length || !c.querySelector("textarea").value.trim()) {
-    if (asOf && f.asOf && asOf !== f.asOf && f.h.length) { f.hist = [{asOf:f.asOf, mix:oldMix, h:clone(f.h)}, ...(f.hist || []).filter(x => x.asOf !== f.asOf && x.asOf !== asOf)].slice(0, 12); }
-    f.h = h; f.asOf = asOf || f.asOf;
-    toast("Đã cập nhật quỹ " + f.name + (f.hist && f.hist[0] && f.hist[0].asOf !== f.asOf ? ", kỳ trước được giữ để so sánh" : ""));
-   } else toast("Không đọc được dòng mã nào, giữ nguyên danh sách cũ");
-   save(); renderAll();
-  };
-  confirmBtn(c.querySelector("[data-rm]"), () => { S.funds.splice(+c.dataset.i, 1); save(); renderAll(); });
- });
-}
-$("addFund").onclick = () => { const id = "Q" + Date.now().toString(36); S.funds.push({id, name:"Quỹ mới", full:"", asOf:"", hist:[], mix:{st:0, bd:0, cs:100}, h:[]}); save(); renderAll(); toast("Đã thêm quỹ, sửa thông tin bên dưới"); };
-confirmBtn($("restore"), () => { S.funds = clone(DEFAULT_FUNDS); S.asOf = AS_OF; S.dataVer = DEF.ver; save(); renderAll(); toast("Đã khôi phục dữ liệu quỹ mặc định"); });
 $("exp").onclick = () => { $("io").value = JSON.stringify(S); };
 $("copyExp").onclick = async () => { $("io").value = JSON.stringify(S); try { await navigator.clipboard.writeText($("io").value); toast("Đã sao chép bản sao lưu"); } catch (e) { $("io").select(); toast("Hãy tự chọn và sao chép nội dung ô bên dưới"); } };
 confirmBtn($("imp"), () => {
@@ -1238,12 +1292,12 @@ $("ul").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().
 
 /* ---------- tab ---------- */
 function showTab(t) {
- ["dash","cmp","hist","data"].forEach(x => $("v-" + x).classList.toggle("hide", x !== t));
+ ["dash","cmp","hist"].forEach(x => $("v-" + x).classList.toggle("hide", x !== t));
  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
-function renderAll() { fixActive(); renderProfiles(); renderInputs(); renderExt(); renderResults(); renderHist(); renderFunds(); renderCmp();
+function renderAll() { fixActive(); renderProfiles(); renderInputs(); renderExt(); renderResults(); renderHist(); renderCmp(); renderMtx();
  $("saveNote").textContent = docRef && remoteRead ? "Dữ liệu tự lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn thấy. Bản sao lưu dùng để cất giữ thêm." : "Dữ liệu chỉ lưu trên trình duyệt của máy này, máy khác không thấy. Hãy tải file sao lưu định kỳ để không mất, và mở file đó trên máy khác để chuyển dữ liệu."; }
 renderAll();
 if (synced) { save(); toast("Đã nạp dữ liệu quỹ mới nhất (" + DEF.ver + ")"); synced = false; }
