@@ -13,7 +13,7 @@
 ## Dữ liệu
 - Dữ liệu quỹ mặc định nằm trong khối `<script id="fund-data">` của `index.html`. Đổi `ver` thì app tự áp dữ liệu mới cho người dùng.
 - Dữ liệu của người dùng chỉ lưu trong trình duyệt (localStorage). Dùng nút Tải file sao lưu để giữ hoặc chuyển máy.
-- Top 10 kỳ T11/2026 lấy từ file người dùng cung cấp, chưa đối chiếu. Kỳ T7/2026 của VESAF, VMEEF, VEOF lấy từ báo cáo tháng VinaCapital. Không phải khuyến nghị đầu tư.
+- Top 10 và tỷ trọng tài sản kỳ T11/2026 lấy từ ảnh chụp app Fmarket. Kỳ T7/2026 của VESAF, VMEEF, VEOF lấy từ báo cáo tháng VinaCapital. Không phải khuyến nghị đầu tư.
 
 ## Cài lên điện thoại
 Mở link GitHub Pages của repo bằng Safari (iPhone) hoặc Chrome (Android), chọn Chia sẻ → Thêm vào MH chính / Cài đặt ứng dụng.
