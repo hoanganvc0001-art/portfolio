@@ -183,7 +183,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  <div id="v-dash">
   <section class="main">
    <div class="panel">
-    <h2>Số tiền ở từng quỹ</h2>
+    <h2>Số tiền ở từng quỹ (triệu đồng)</h2>
     <p class="note" id="sampleNote"></p>
     <div id="inputs"></div>
     <h2 style="margin-top:18px">Tài sản ngoài quỹ</h2>
@@ -1012,10 +1012,11 @@ function renderInputs() {
  const u = P().amounts;
  $("inputs").innerHTML = S.funds.map(f => `<div class="frow">
   <div><b>${esc(f.name)}</b><small title="${esc(f.full)}">${esc(f.full)}</small></div>
-  <input inputmode="numeric" data-id="${esc(f.id)}" aria-label="Số tiền quỹ ${esc(f.name)}" value="${fmtN(u[f.id])}" placeholder="0 đ">
+  <input inputmode="decimal" data-id="${esc(f.id)}" aria-label="Số tiền quỹ ${esc(f.name)}, triệu đồng" value="${fmtN((u[f.id] || 0) / 1e6)}" placeholder="0 triệu">
   <div class="pct" id="p-${esc(f.id)}"></div></div>`).join("");
  $("inputs").querySelectorAll("input").forEach(inp => {
-  inp.oninput = e => { const d = e.target.value.replace(/\D/g, ""), v = d ? parseInt(d, 10) : 0; P().amounts[e.target.dataset.id] = v; P().sample = false; e.target.value = v ? v.toLocaleString("vi-VN") : ""; save(); renderResults(); };
+  inp.oninput = e => { P().amounts[e.target.dataset.id] = Math.round(num(e.target.value) * 1e6); P().sample = false; save(); renderResults(); };
+  inp.onblur = e => { e.target.value = fmtN((P().amounts[e.target.dataset.id] || 0) / 1e6); };
  });
 }
 confirmBtn($("zeroBtn"), () => { P().amounts = {}; P().ext = []; P().sample = false; save(); renderAll(); });
@@ -1047,7 +1048,7 @@ $("addExt").onclick = () => { P().ext = P().ext || []; P().ext.push({id:Date.now
 /* ---------- kết quả ---------- */
 function renderResults() {
  const r = calc(), T = r.total, p = P(), C = r.cls;
- $("sampleNote").textContent = p.sample ? "Số tiền đang là ví dụ, hãy thay bằng số của bạn. Đơn vị: đồng." : "Đơn vị: đồng. Gõ số, app tự tính lại và tự lưu.";
+ $("sampleNote").textContent = p.sample ? "Số tiền đang là ví dụ, hãy thay bằng số của bạn. Đơn vị: triệu đồng, ví dụ gõ 150 là 150 triệu, 1,5 là 1 triệu rưỡi." : "Đơn vị: triệu đồng (gõ 150 là 150 triệu, có thể gõ 1,5). App tự tính lại và tự lưu.";
  r.per.forEach(x => { const el = $("p-" + x.f.id); if (el) el.innerHTML = x.amt ? `<b>${pct(x.amt / T * 100, 0)}</b>` : ""; });
  $("exts").querySelectorAll(".ext").forEach(row => { const e = p.ext[+row.dataset.i]; const v = (+e.qty || 0) * (+e.price || 0); row.querySelector("[data-v]").textContent = v ? `= ${vnd(v)} · ${pct(v / T * 100)} danh mục` : ""; });
  const P100 = k => T ? C[k] / T * 100 : 0;
