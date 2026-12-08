@@ -235,6 +235,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mal{margin-top:14px;display:grid;gap:10px}
 .malr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
 .mall{font-weight:700;font-size:15px;line-height:1.2}.mall small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.recd{margin-top:14px}.recd>summary{list-style:none;cursor:pointer}.recd>summary::-webkit-details-marker{display:none}
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.r3>div{background:var(--card);border:1px solid var(--line);border-top:5px solid;border-radius:12px;padding:12px}
+.r3 small{display:block;color:var(--sub);font-size:13px;font-weight:600}.r3 b{display:block;font-size:30px;line-height:1.15;margin:2px 0}.r3 span{font-size:12px;color:var(--sub)}.r3 em{font-style:normal}
+.r3m{font-size:13px;color:var(--sub);margin-top:8px;text-align:center}.recd[open] .r3m u{display:none}
 .act{background:#042C53;color:#fff;border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.5}.act small{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#B5D4F4;margin-bottom:2px}.act b{color:#fff}.actx{display:block;font-size:14px;color:#B5D4F4;margin-top:6px}
 .rech{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rech>div{background:var(--card);border-radius:10px;padding:8px 10px}.rech small{display:block;color:var(--sub);font-size:11.5px}.rech b{font-size:17px}
 @media(max-width:520px){.rech{grid-template-columns:1fr 1fr}}
@@ -479,6 +483,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <label>Góp thêm mỗi tháng (triệu đồng)<input data-k="dca" inputmode="decimal" placeholder="Không bắt buộc"></label>
    </div>
    </details>
+   <details class="recd" id="recD"><summary id="recSum"></summary>
    <div id="rec" class="rec"></div>
    <div class="rec rv"><h3 class="awh" style="margin:0">Kiểm chứng: app so với chuyên gia thế giới</h3><div id="recVs"></div>
     <details class="mk"><summary><div class="t">Nhật ký khuyến nghị hằng tháng, so với chuẩn 60/40</div></summary><div class="body"><div id="recLog"></div><p class="note" id="recBt"></p></div></details></div>
@@ -498,6 +503,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
      <div class="md2"><b>Quỹ dự phòng, vàng, tiền gửi:</b> để riêng, không tính vào phân bổ 5 quỹ trên.<br><b>Tiền cần dùng trong 12 tháng</b> không nên để ở quỹ cổ phiếu.<br><b>Phí bán chứng chỉ quỹ:</b> rút sớm thường bị tính phí. Mức phí từng quỹ: – (xem tab Biểu phí của quỹ trên Fmarket trước khi bán).</div></div>
    </div>
    </div></details>
+   </details>
   </section>
   <section>
    <details class="mk awmore" style="margin:0"><summary><div class="t">Nhật ký dự báo và kiểm chứng</div></summary><div class="body">
@@ -2415,6 +2421,8 @@ function renderMacro() {
  const warn = []; const ef = num(ip.ef), sp = num(ip.spend);
  if (ip.hor === "0") warn.push("Tiền cần dùng trong dưới 1 năm không nên để ở quỹ cổ phiếu.");
  if (ip.ef !== undefined && ip.ef !== "" && ef < 6) warn.push(`Quỹ dự phòng mới đủ ${ef.toLocaleString("vi-VN")} tháng, nên đủ 6 tháng trước${sp > 0 ? ` (cần thêm khoảng ${((6 - ef) * sp).toLocaleString("vi-VN", {maximumFractionDigits:1})} triệu)` : ""}.`);
+ const Lr = lookW(w), Lc = curW ? lookW(curW) : null, CC = ["var(--st)","var(--bd)","var(--cs)"], NM = ["Cổ phiếu","Trái phiếu","Tiền mặt"];
+ $("recSum").innerHTML = `<div class="r3">${NM.map((n, j) => { const d = Lc ? Lr[j] - Lc[j] : 0; return `<div style="border-top-color:${CC[j]}"><small>${n}</small><b>${f0(Lr[j])}%</b><span>${Lc ? `đang có ${f0(Lc[j])}%${Math.abs(d) >= 3 ? ` · <em class="${d > 0 ? "okk" : "bad"}">${d > 0 ? "tăng" : "giảm"} ${f0(Math.abs(d))}</em>` : " · ổn"}` : "nên có"}</span></div>`; }).join("")}</div><div class="r3m">Mức ${TIER[tier]} · kỳ vọng ~${f1(ex)}/năm<u> · Bấm để xem chi tiết</u></div>`;
  $("rec").innerHTML = `<div class="act"><small>Tháng này</small><div>${act}</div></div>
   <div class="rech"><div><small>Mức rủi ro</small><b>${TIER[tier]}</b></div><div><small>Cổ phiếu / phòng thủ</small><b>${f0(Er)} / ${f0(100 - Er)}</b></div><div><small>Kỳ vọng</small><b>~${f1(ex)}/năm</b></div><div><small>Năm xấu có thể giảm</small><b>−${f1(dd)}</b></div></div>
   <div class="rbars"><div class="rleg"><span><i class="lg band"></i>dải mục tiêu ±${BAND}%</span><span><i class="lg tgt"></i>mục tiêu</span><span><i class="lg fill"></i>bạn đang có</span></div>${bars}</div>
