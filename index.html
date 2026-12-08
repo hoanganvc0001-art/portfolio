@@ -235,8 +235,18 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mal{margin-top:14px;display:grid;gap:10px}
 .malr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
 .mall{font-weight:700;font-size:15px;line-height:1.2}.mall small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.aw3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+@media(max-width:720px){.aw3{grid-template-columns:1fr}}
+.awc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.awc.hi{box-shadow:0 0 0 3px var(--ink)}.awc h3{margin:0;font-size:15px}.awc .awt{font-size:12.5px;color:var(--sub)}
+.awk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.awk div{background:var(--bg);border-radius:8px;padding:8px}.awk small{display:block;font-size:11.5px;color:var(--sub)}.awk b{font-size:20px}
+.awk b.bad{color:var(--warn)}
+.awcap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;margin-top:8px}.awcap input{flex:1;min-width:160px;accent-color:#185FA5}.awcap b{font-size:20px;min-width:56px}
+.awtb{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.awtb th,.awtb td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.awtb th:first-child,.awtb td:first-child{text-align:left}
+.awfr svg{width:100%;height:auto;display:block}
+.awmsg{background:light-dark(#042C53,#0e2135);color:#fff;border-radius:12px;padding:14px;margin:12px 0;line-height:1.55}.awmsg b{color:#B5D4F4}
 .malb{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
-.malb i{font-style:normal;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;min-width:0;overflow:hidden}
+.malb i{font-style:normal;white-space:nowrap;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;min-width:0;overflow:hidden}
 .malb.empty{background:var(--soft);border:1px dashed var(--line);color:var(--sub);font-size:13px;align-items:center;padding:0 12px}
 .malr.hi .malb{height:44px;box-shadow:0 0 0 3px var(--ink)}.malr.hi .malb i{font-size:15px}
 .malb .st,.malleg .st{background:var(--st)}.malb .bd,.malleg .bd{background:var(--bd)}.malb .cs,.malleg .cs{background:var(--cs)}.malb .gd,.malleg .gd{background:var(--gd)}
@@ -282,6 +292,14 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mmeth summary{cursor:pointer;font-weight:700}.mmeth ol{padding-left:20px;margin:10px 0}
 @media (max-width:900px){.m3{grid-template-columns:1fr}}
 @media (max-width:760px){.mverd{grid-template-columns:1fr;padding:16px}.mtr{grid-template-columns:minmax(0,120px) minmax(0,1fr) minmax(0,1fr) 40px;font-size:12.5px}}
+.ipf{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 14px;margin-top:12px}
+.ipf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub)}
+.ipf input,.ipf select{width:100%;font-size:16px}
+.ipres{margin-top:14px;display:grid;gap:10px}
+.ipbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.ipbox b.big{font-size:22px}
+.ipwarn{border-color:#b42318;background:light-dark(#fdf0ee,#2c1210)}
+.mlog{font-size:13.5px;min-width:760px}.mlog td,.mlog th{padding:8px 10px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw}
 #toast.on{opacity:1}
 @media(max-width:900px){.main,.two,.fcard{grid-template-columns:minmax(0,1fr)}.pic{order:-1}.pie{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.pdet{grid-column:1/-1}}
@@ -426,23 +444,57 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    </div>
   </section>
   <section>
-   <h2>Gợi ý phân bổ tài sản theo khẩu vị của bạn</h2>
-   <p class="note">Chọn khẩu vị rủi ro. Áp dụng cho phần tiền đầu tư, sau khi đã để riêng quỹ dự phòng. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>
+   <h2>Hồ sơ đầu tư của bạn</h2>
+   <p class="note">Trả lời 7 câu để app tự chọn khẩu vị rủi ro và điều chỉnh phân bổ cho riêng bạn. Thông tin chỉ lưu trên máy này, không gửi đi đâu.</p>
+   <div class="ipf" id="ipForm">
+    <label>Mục tiêu chính<select data-k="goal"><option value="">Chọn</option><option value="0">Giữ giá trị, thắng lạm phát</option><option value="1">Tăng trưởng vừa phải</option><option value="2">Tăng trưởng mạnh</option></select></label>
+    <label>Khi nào cần rút phần lớn số tiền này<select data-k="hor"><option value="">Chọn</option><option value="0">Dưới 1 năm</option><option value="1">1–3 năm</option><option value="2">3–5 năm</option><option value="3">Trên 5 năm</option></select></label>
+    <label>Giảm tạm thời tối đa bạn chịu được (%)<input data-k="tol" inputmode="decimal" placeholder="Ví dụ 15"></label>
+    <label>Kinh nghiệm đầu tư<select data-k="exp"><option value="">Chọn</option><option value="0">Mới bắt đầu</option><option value="1">Đã trải qua 1 lần thị trường giảm mạnh</option><option value="2">Nhiều năm, đã qua nhiều chu kỳ</option></select></label>
+    <label>Quỹ dự phòng hiện có (số tháng chi tiêu)<input data-k="ef" inputmode="decimal" placeholder="Ví dụ 3"></label>
+    <label>Chi tiêu mỗi tháng (triệu đồng)<input data-k="spend" inputmode="decimal" placeholder="Không bắt buộc"></label>
+    <label>Góp thêm mỗi tháng (triệu đồng)<input data-k="dca" inputmode="decimal" placeholder="Không bắt buộc"></label>
+   </div>
+   <div class="ipres" id="ipRes"></div>
+  </section>
+
+  <section>
+   <h2>Danh mục mục tiêu kiểu All Weather (5 chứng chỉ quỹ)</h2>
+   <p class="note">Triết lý cân bằng rủi ro (risk parity) của Ray Dalio: chia tiền sao cho danh mục sống được qua mọi chu kỳ thay vì đặt cược vào một kịch bản. Chỉ phân bổ trong 5 quỹ bạn có (VESAF, VMEEF, VEOF, VIBF, VFF); vàng và tiền gửi bên ngoài không tính. Phần tiền nằm sẵn trong quỹ được tính qua soi chiếu. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>
    <div class="mrisk" role="group" aria-label="Khẩu vị rủi ro" id="mRisk"></div>
-   <p class="note" id="mRiskD" style="margin-top:8px"></p>
+   <label class="awcap">Giới hạn giảm tối đa bạn chấp nhận <input type="range" id="awCap" min="5" max="40" step="1"><b id="awCapV"></b></label>
+   <div id="awMsg"></div>
+   <h3 style="margin:16px 0 8px;font-size:15px">Tỷ trọng từng quỹ</h3>
    <div class="mal" id="mAlloc"></div>
-   <div class="malleg"><span><i class="st"></i>Cổ phiếu</span><span><i class="bd"></i>Trái phiếu</span><span><i class="cs"></i>Tiền, tiền gửi</span><span><i class="gd"></i>Vàng</span></div>
+   <div class="malleg" id="mLeg"></div>
+   <p class="note" id="mRiskD" style="margin-top:8px"></p>
    <div class="mgap" id="mGap"></div>
-   <div class="mstress" id="mStress"></div>
+   <p class="note" id="awLook"></p>
+   <h3 style="margin:16px 0 8px;font-size:15px">Thử sức chịu: danh mục 12 tháng tới giảm bao nhiêu trong năm xấu</h3>
+   <div class="mstress" id="mStress" style="margin-top:0"></div>
+   <h3 style="margin:16px 0 4px;font-size:15px">So sánh 3 cách chia</h3>
+   <div class="aw3" id="awCards"></div>
+   <h3 style="margin:16px 0 4px;font-size:15px">Đường đánh đổi: chịu giảm càng nhiều, lợi suất kỳ vọng càng cao</h3>
+   <div class="awfr" id="awFront"></div>
+   <div id="awProj"></div>
+   <details class="mk" style="margin-top:10px"><summary><div class="t">Giả định, kịch bản xấu và cách tính</div></summary><div class="body" id="awAs"></div></details>
    <div class="mcards" style="margin-top:16px">
     <div class="mc n"><div class="mch">Làm với 5 quỹ bạn đang có</div>
-     <div class="md2"><b>Cổ phiếu:</b> VESAF, VMEEF, VEOF. Ba quỹ trùng nhau 31–37% (xem hai vòng tròn ở tab Danh mục), nên cầm 2 quỹ là đủ.<br><b>Trái phiếu:</b> chủ yếu VFF. VIBF đã có sẵn khoảng 48% cổ phiếu, 37% trái phiếu.<br><b>Tiền:</b> tiền gửi 12 tháng hoặc phần tiền sẵn trong quỹ.<br><b>Vàng:</b> ưu tiên vàng nhẫn, tránh vàng miếng khi chênh với thế giới cao. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></div></div>
+     <div class="md2"><b>Cổ phiếu:</b> VESAF, VMEEF, VEOF trùng nhau 31–37% (xem hai vòng tròn ở tab Danh mục), nên chia đều hoặc cầm 2 quỹ là đủ.<br><b>Trái phiếu:</b> VFF là phần đệm chính.<br><b>VIBF:</b> đã là hỗn hợp sẵn khoảng 48% cổ phiếu, 37% trái phiếu; giữ phần đang có, không cần mua thêm. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></div></div>
     <div class="mc n"><div class="mch">Quy tắc giữ kỷ luật</div>
-     <div class="md2">Xem lại mỗi quý. Chỉ cân bằng lại khi một loại lệch quá 5 điểm so với tỷ trọng gợi ý. Góp thêm hằng tháng vào loại đang thiếu thay vì bán loại đang dư, để tránh phí bán. Khi điểm tổng hợp đổi vùng (ví dụ từ Trung tính sang Phòng thủ), chuyển dần trong 2–3 tháng, không đổi một lần.</div></div>
+     <div class="md2">Xem lại mỗi quý. Cân bằng lại 1 lần mỗi năm, hoặc khi một quỹ lệch quá 5 điểm so với mục tiêu. Góp thêm hằng tháng vào quỹ đang thiếu thay vì bán quỹ đang dư, để tránh phí bán. Khi điểm tổng hợp đổi vùng (ví dụ từ Trung tính sang Phòng thủ), chuyển dần trong 2–3 tháng, không đổi một lần.</div></div>
     <div class="mc r"><div class="mch">Lưu ý riêng cho bạn</div>
-     <div class="md2"><b>Quỹ dự phòng:</b> để riêng 6 tháng chi tiêu ở tiền gửi, không tính vào phân bổ trên.<br><b>Tiền cần dùng trong 12 tháng</b> không nên để ở quỹ cổ phiếu.<br><b>Phí bán chứng chỉ quỹ:</b> rút sớm thường bị tính phí. Mức phí từng quỹ: – (xem tab Biểu phí của quỹ trên Fmarket trước khi bán).</div></div>
+     <div class="md2"><b>Quỹ dự phòng, vàng, tiền gửi:</b> để riêng, không tính vào phân bổ 5 quỹ trên.<br><b>Tiền cần dùng trong 12 tháng</b> không nên để ở quỹ cổ phiếu.<br><b>Phí bán chứng chỉ quỹ:</b> rút sớm thường bị tính phí. Mức phí từng quỹ: – (xem tab Biểu phí của quỹ trên Fmarket trước khi bán).</div></div>
    </div>
   </section>
+  <section>
+   <h2>Nhật ký dự báo và kiểm chứng</h2>
+   <p class="note">Mỗi lần cập nhật vĩ mô, app lưu lại điểm và xác suất lúc đó. Sau 3, 6 và 12 tháng sẽ so với VN-Index thực tế để chấm đúng sai, xem cách chấm điểm này có đáng tin không.</p>
+   <div class="scroll" style="margin-top:10px"><table class="mlog"><thead><tr><th>Ngày</th><th>Kết luận</th><th class="r">Điểm</th><th class="r">Xác suất xấu / cơ sở / tốt</th><th class="r">VN-Index lúc đó</th><th class="r">Sau 3 tháng</th><th class="r">Sau 6 tháng</th><th class="r">Sau 12 tháng</th><th>Chấm</th></tr></thead><tbody id="mLog"></tbody></table></div>
+   <p class="note" style="margin-top:8px"><b>Cách chấm sau 12 tháng:</b> Nghiêng tích cực đúng khi VN-Index tăng trên 5%. Nghiêng phòng thủ đúng khi giảm quá 5%. Trung tính đúng khi biến động trong khoảng −10% tới +10%.</p>
+   <p class="note" id="mBt" style="margin-top:6px"></p>
+  </section>
+
   <section>
    <details class="mmeth"><summary>Phương pháp chấm điểm và giới hạn</summary>
     <ol>
@@ -1127,7 +1179,29 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    "w": 1
   }
  ],
- "missing": "Chưa tra được số đáng tin: tăng trưởng GDP Trung Quốc quý 3, chỉ số VIX, lũy kế khối ngoại từ đầu năm, xác suất suy thoái Mỹ mới nhất của các ngân hàng, phí bán của từng quỹ."
+ "missing": "Chưa tra được số đáng tin: tăng trưởng GDP Trung Quốc quý 3, chỉ số VIX, lũy kế khối ngoại từ đầu năm, xác suất suy thoái Mỹ mới nhất của các ngân hàng, phí bán của từng quỹ.",
+ "log": [
+  {
+   "d": "08/12/2026",
+   "sc": -3,
+   "pr": [
+    26,
+    50,
+    24
+   ],
+   "v": "Trung tính",
+   "vn": 1659.55,
+   "vnd": "04/12/2026",
+   "src": [
+    "Tin nhanh Chứng khoán",
+    "https://www.tinnhanhchungkhoan.vn/vn-index-no-luc-hoi-phuc-dong-tien-van-dung-ngoai-post402696.html"
+   ],
+   "r3": null,
+   "r6": null,
+   "r12": null
+  }
+ ],
+ "bt": "Chưa làm được: chưa tra được chuỗi P/E và điểm VN-Index cuối mỗi năm từ một nguồn đáng tin để chạy lại cách chấm điểm trên các năm trước."
 }
 </script>
 <script id="fund-data" type="application/json">
@@ -2077,10 +2151,7 @@ $("cmpPrev").onchange = e => { cmpPrevIdx = +e.target.value; renderCmp(); };
 /* ---------- bối cảnh vĩ mô ---------- */
 const MAC = JSON.parse(document.getElementById("macro-data").textContent);
 const RISK = {
- safe:{n:"Thận trọng", d:"Ưu tiên giữ vốn. Hợp nếu bạn sẽ cần một phần tiền trong 1–3 năm hoặc khó chịu khi danh mục giảm 10%.", a:{bear:[25,45,20,10], base:[40,40,12,8], bull:[50,35,10,5]}},
- bal:{n:"Cân bằng", d:"Chấp nhận dao động vừa phải để tăng trưởng. Hợp nếu bạn cầm ít nhất 3 năm và chịu được giảm khoảng 15–20%.", a:{bear:[40,35,15,10], base:[60,25,8,7], bull:[75,15,5,5]}},
- grow:{n:"Tăng trưởng", d:"Ưu tiên tăng trưởng dài hạn. Hợp nếu bạn cầm từ 5 năm trở lên và chịu được giảm 25% mà không bán.", a:{bear:[55,25,12,8], base:[75,15,5,5], bull:[85,8,2,5]}}};
-const SHOCK = [-30, -3, 5, 10];
+ safe:{n:"Thận trọng", cap:10}, bal:{n:"Cân bằng", cap:15}, grow:{n:"Tăng trưởng", cap:25}};
 const MK = ["st","bd","cs","gd"], ML = ["Cổ phiếu","Trái phiếu","Tiền","Vàng"];
 const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v));
 function macroScore(f, zs) { const it = MAC.items.filter(x => !zs || zs.includes(x.z)); const den = it.reduce((a, x) => a + x.w * x.p * 3, 0); return den ? 100 * it.reduce((a, x) => a + x.w * x.p * x[f], 0) / den : 0; }
@@ -2109,24 +2180,113 @@ function renderMacroStatic() {
  ["bear","base","bull"].forEach(k => { document.querySelector(`[data-pr="${k}"]`).textContent = Math.round(pr[k] * 100) + "%"; document.querySelector(`[data-pb="${k}"]`).style.width = pr[k] * 100 + "%"; });
 }
 const bar = a => `<div class="malb">${a.map((v, i) => v > 0 ? `<i class="${MK[i]}" style="flex:${v}">${v >= 4 ? pct(v, 0) : ""}</i>` : "").join("")}</div>`;
+/* ---------- All Weather trong 5 chứng chỉ quỹ ---------- */
+const AW = {
+ r:[13, 6.5, 4.5], v:[22, 3, 0.5],
+ why:["VN-Index từ 100 điểm (7/2000) lên 1.659,55 (4/12/2026) ≈ 10,6%/năm chỉ tính giá, cộng cổ tức khoảng 2–3%, trừ phí quỹ.","Lãi tiền gửi cộng phần chênh của trái phiếu doanh nghiệp, trừ phí quỹ.","Tiền và chứng chỉ tiền gửi nằm sẵn trong quỹ, thấp hơn lãi tiết kiệm 12 tháng nhóm Big4 (5,4%, ngày 05/12/2026)."],
+ rg:[["Cổ phiếu sập (như năm 2022)",[-40,-3,5]],["Lạm phát và tỷ giá tăng mạnh",[-20,-6,5]],["Lãi suất tăng, trái phiếu doanh nghiệp vỡ nợ",[-25,-8,5]]]};
+const EQF = ["VESAF","VMEEF","VEOF"], FCOL = {VESAF:"#042C53", VMEEF:"#185FA5", VEOF:"#378ADD", VIBF:"#85B7EB", VFF:"#1D9E8F"};
+const AWK = ["st","bd","cs"], AWL = ["Cổ phiếu","Trái phiếu","Tiền trong quỹ"];
+const fundOf = id => S.funds.find(f => f.id === id);
+const fmix = id => { const f = fundOf(id); return f ? AWK.map(k => +f.mix[k] || 0) : [0, 0, 0]; };
+const lookW = w => AWK.map((_, j) => Object.entries(w).reduce((a, [id, x]) => a + x * fmix(id)[j] / 100, 0));
+const awE = w => lookW(w).reduce((a, v, j) => a + v * AW.r[j] / 100, 0);
+const awLoss = (w, s) => lookW(w).reduce((a, v, j) => a + v * s[j] / 100, 0);
+const awDD = w => -Math.min(...AW.rg.map(([, s]) => awLoss(w, s)));
+const f1 = n => n.toLocaleString("vi-VN", {minimumFractionDigits:1, maximumFractionDigits:1}) + "%";
+function awMake(eq, vibf) { const w = {}, n = EQF.filter(fundOf).length || 1; EQF.forEach(id => w[id] = eq / n); w.VIBF = vibf; w.VFF = Math.max(0, 100 - eq - vibf); return w; }
+function awList(vibf) { const L = []; for (let eq = 0; eq <= 100 - vibf; eq += 0.5) { const w = awMake(eq, vibf); L.push({w, eq, e:awE(w), dd:awDD(w)}); } return L; }
+const awBest = (L, cap) => L.filter(o => o.dd <= cap + 1e-9).reduce((b, o) => !b || o.e > b.e ? o : b, null);
+const awFor = (L, ret) => L.filter(o => o.e >= ret - 1e-9).reduce((b, o) => !b || o.dd < b.dd ? o : b, null);
+function awRP() { const iv = {}; S.funds.forEach(f => { const m = fmix(f.id), v = m.reduce((a, x, j) => a + x * AW.v[j] / 100, 0); iv[f.id] = 1 / v; }); const s = Object.values(iv).reduce((a, b) => a + b, 0), w = {}; Object.keys(iv).forEach(id => w[id] = iv[id] / s * 100); return {w, e:awE(w), dd:awDD(w)}; }
+const fbar = w => `<div class="malb">${S.funds.map(f => { const v = w[f.id] || 0; return v > 0.4 ? `<i style="flex:${v};background:${FCOL[f.id] || "#9AA5B1"};color:${f.id === "VIBF" ? "#042C53" : "#fff"}">${v >= 20 ? esc(f.name) + " " + pct(v, 0) : v >= 6 ? pct(v, 0) : ""}</i>` : ""; }).join("")}</div>`;
+const capOf = p => { const ip = p.ip || {}; if (+p.awcap > 0) return +p.awcap; if (num(ip.tol) > 0) return Math.min(40, Math.max(5, Math.round(num(ip.tol)))); return RISK[p.risk] ? RISK[p.risk].cap : 15; };
 function renderMacro() {
- const p = P(), rk = RISK[p.risk] ? p.risk : "bal", R = RISK[rk], pr = scnProb();
- const SC = [["bear","Bảo thủ"],["base","Cơ sở"],["bull","Lạc quan"]];
- $("mRisk").innerHTML = Object.entries(RISK).map(([k, o]) => `<button data-k="${k}" aria-pressed="${k === rk}">${o.n}</button>`).join("");
- $("mRisk").querySelectorAll("button").forEach(b => b.onclick = () => { P().risk = b.dataset.k; save(); renderMacro(); });
- $("mRiskD").textContent = R.d;
- const W = MK.map((_, i) => SC.reduce((s, [k]) => s + pr[k] * R.a[k][i], 0));
- const Wr = W.map(Math.round); Wr[0] += 100 - Wr.reduce((a, b) => a + b, 0);
- const r = calc(), T = r.total, cur = T ? [r.cls.st, r.cls.bd, r.cls.cs, r.cls.gd || 0].map(v => v / T * 100) : null;
- $("mAlloc").innerHTML = SC.map(([k, l]) => `<div class="malr"><div class="mall">${l}<small>xác suất ${Math.round(pr[k] * 100)}%</small></div>${bar(R.a[k])}</div>`).join("") +
-  `<div class="malr hi"><div class="mall">Gợi ý<small>theo xác suất</small></div>${bar(Wr)}</div>` +
-  `<div class="malr"><div class="mall">Của bạn<small>hiện tại</small></div>${cur ? bar(cur.map(v => Math.round(v))) : `<div class="malb empty">– · Nhập số tiền ở tab Danh mục để so sánh</div>`}</div>`;
- $("mGap").innerHTML = cur ? cur.map((v, i) => { const d = v - W[i]; return `<span><b>${ML[i]}</b> ${Math.abs(d) < 2 ? "gần đúng gợi ý" : (d > 0 ? "cao hơn" : "thấp hơn") + " gợi ý " + Math.round(Math.abs(d)) + " điểm"}</span>`; }).join("") : "";
- const loss = a => a.reduce((s, v, i) => s + v * SHOCK[i] / 100, 0), lw = loss(W), lc = cur ? loss(cur) : null;
- $("mStress").innerHTML = `<div><small>Nếu xảy ra kịch bản Bảo thủ, danh mục theo gợi ý có thể giảm tạm thời khoảng</small><b class="big">${pct(lw, 0)}</b>${T ? `<small>≈ ${short(T * lw / 100)} trên số tiền hiện tại</small>` : ""}</div>` +
-  `<div><small>Danh mục hiện tại của bạn có thể giảm khoảng</small><b class="big">${lc === null ? "–" : pct(lc, 0)}</b>${lc !== null ? `<small>≈ ${short(T * lc / 100)}</small>` : ""}</div>` +
-  `<div><small>Giả định dùng để tính</small><div style="font-size:13px;margin-top:4px">Cổ phiếu −30%, trái phiếu −3%, tiền +5%, vàng +10% trong kịch bản xấu. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></div></div>`;
+ const p = P(), ip = p.ip || (p.ip = {}), ipr = ipScore(ip);
+ if (ipr && !RISK[p.risk]) p.risk = ipr.k;
+ const cap = capOf(p), r = calc(), T = r.total || 0;
+ const curW = T ? Object.fromEntries(S.funds.map(f => [f.id, (+p.amounts[f.id] || 0) / T * 100])) : null;
+ const vibf = curW ? Math.round(curW.VIBF || 0) : 0, L = awList(vibf);
+ $("mRisk").innerHTML = Object.entries(RISK).map(([k, o]) => `<button data-c="${o.cap}" aria-pressed="${o.cap === cap}">${o.n} · ${o.cap}%</button>`).join("");
+ $("mRisk").querySelectorAll("button").forEach(b => b.onclick = () => { P().awcap = +b.dataset.c; save(); renderMacro(); });
+ const sl = $("awCap"); sl.value = cap; $("awCapV").textContent = "−" + cap + "%";
+ sl.oninput = () => { P().awcap = +sl.value; $("awCapV").textContent = "−" + sl.value + "%"; renderMacroLater(); }; sl.onchange = () => save();
+ const rp = awRP(), my = awBest(L, cap) || L[0], t10 = awFor(L, 10), t12 = awFor(L, 12), mx = L.reduce((a, o) => o.e > a.e ? o : a);
+ /* nghiêng theo vĩ mô */
+ const sc = macroScore("eq"); let tilt = Math.max(-10, Math.min(10, sc / 100 * 20));
+ const room = 100 - vibf; let teq = Math.max(0, Math.min(room, my.eq + tilt)), tw = awMake(teq, vibf);
+ while (awDD(tw) > cap + 1e-9 && teq > 0) { teq -= 0.5; tw = awMake(teq, vibf); }
+ tilt = teq - my.eq;
+ const card = (t, d, o, hi) => `<div class="awc${hi ? " hi" : ""}"><h3>${t}</h3><div class="awt">${d}</div>${o ? fbar(o.w) + `<div class="awk"><div><small>Lợi suất kỳ vọng / năm</small><b>${f1(o.e)}</b></div><div><small>Giảm tối đa ở kịch bản xấu</small><b class="${o.dd > cap + 1e-9 ? "bad" : ""}">−${f1(o.dd)}</b></div></div>` : `<div class="awk"><div><small>Lợi suất kỳ vọng</small><b>–</b></div><div><small>Giảm tối đa</small><b>–</b></div></div>`}</div>`;
+ $("awCards").innerHTML = card("Cân bằng rủi ro thuần", "Mỗi quỹ chia theo nghịch đảo độ biến động. Ít dao động nhưng lợi suất thấp, vì Việt Nam không có đòn bẩy trái phiếu như bản gốc của Dalio.", rp) +
+  card(`Của bạn, giảm tối đa ${cap}%`, "Lợi suất cao nhất có thể mà cả 3 kịch bản xấu đều không giảm quá giới hạn bạn chọn.", my, true) +
+  card("Để đạt 10%/năm", "Danh mục ít rủi ro nhất mà vẫn kỳ vọng 10%/năm.", t10);
+ const ok10 = my.e >= 10 - 1e-9;
+ $("awMsg").innerHTML = `<div class="awmsg">${ok10 ? `Với giới hạn giảm ${cap}%, danh mục 5 quỹ có thể kỳ vọng khoảng <b>${f1(my.e)}/năm</b>, đạt mục tiêu 10%.` :
+  `<b>Mâu thuẫn cần biết:</b> muốn 10–12%/năm thì phải chịu giảm nhiều hơn ${cap}%. Với giới hạn ${cap}%, 5 quỹ chỉ kỳ vọng khoảng <b>${f1(my.e)}/năm</b>.`}
+  ${t10 ? ` Đạt 10% cần chịu giảm khoảng <b>${f1(t10.dd)}</b>.` : ""} ${t12 ? `Đạt 12% cần chịu giảm khoảng <b>${f1(t12.dd)}</b>.` : `Mức 12% không đạt được kể cả khi dồn hết vào quỹ cổ phiếu (tối đa khoảng <b>${f1(mx.e)}</b>, giảm ${f1(mx.dd)}).`}
+  Năm 2022 VN-Index đã giảm khoảng 40% từ đỉnh, nên không danh mục nào lãi 10–12% ở mọi năm; mục tiêu đúng là <b>bình quân dài hạn</b>, chấp nhận vài năm âm. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></div>`;
+ /* bảng phân bổ: mục tiêu, nghiêng vĩ mô, hiện tại */
+ const curL = curW ? lookW(curW) : null;
+ $("mAlloc").innerHTML = `<div class="malr"><div class="mall">Dài hạn<small>giảm tối đa ${cap}%</small></div>${fbar(my.w)}</div>` +
+  `<div class="malr hi"><div class="mall">12 tháng tới<small>nghiêng theo vĩ mô ${tilt >= 0 ? "+" : "−"}${Math.abs(tilt).toLocaleString("vi-VN", {maximumFractionDigits:1})} điểm</small></div>${fbar(tw)}</div>` +
+  `<div class="malr"><div class="mall">Của bạn<small>hiện tại</small></div>${curW ? fbar(curW) : `<div class="malb empty">– · Nhập số tiền ở tab Danh mục để so sánh</div>`}</div>`;
+ $("mLeg").innerHTML = S.funds.map(f => `<span><i style="background:${FCOL[f.id] || "#9AA5B1"}"></i>${esc(f.name)}</span>`).join("");
+ $("mRiskD").innerHTML = `Điểm vĩ mô hiện tại ${sgn(sc)} (${verdict(sc)}), nên phần quỹ cổ phiếu được nghiêng ${tilt >= 0 ? "thêm" : "bớt"} ${Math.abs(tilt).toLocaleString("vi-VN", {maximumFractionDigits:1})} điểm so với dài hạn, tối đa ±10 điểm và không vượt giới hạn giảm. Ba quỹ cổ phiếu chia đều vì app chưa có số liệu biến động riêng của từng quỹ. ${vibf ? `VIBF giữ nguyên ${vibf}% như bạn đang có, để khỏi mất phí bán.` : ""}`;
+ $("mGap").innerHTML = curW ? S.funds.map(f => { const d = (curW[f.id] || 0) - (tw[f.id] || 0); return `<span><b>${esc(f.name)}</b> ${Math.abs(d) < 2 ? "gần đúng mục tiêu" : (d > 0 ? "dư" : "thiếu") + " " + Math.round(Math.abs(d)) + " điểm" + (T ? " ≈ " + short(Math.abs(d) * T / 100) : "")}</span>`; }).join("") : "";
+ $("mStress").innerHTML = AW.rg.map(([n, s]) => `<div><small>${n}</small><b class="big">${f1(awLoss(tw, s))}</b><small>danh mục gợi ý${curW ? ` · của bạn hiện tại ${f1(awLoss(curW, s))}` : ""}${T ? ` ≈ ${short(T * awLoss(tw, s) / 100)}` : ""}</small></div>`).join("");
+ $("awLook").innerHTML = `<b>Soi chiếu bên trong:</b> danh mục 12 tháng tới gồm ${lookW(tw).map((v, j) => `${AWL[j].toLowerCase()} ${pct(v, 0)}`).join(", ")}${curL ? `; của bạn hiện tại ${curL.map((v, j) => `${AWL[j].toLowerCase()} ${pct(v, 0)}`).join(", ")}` : ""}.`;
+ /* đường đánh đổi */
+ const pts = []; for (let c = 3; c <= 40; c++) { const b = awBest(L, c); if (b) pts.push([c, b.e]); }
+ const W0 = 460, H0 = 230, x0 = 40, y0 = 16, x1 = W0 - 14, y1 = H0 - 32, ymin = 5, ymax = 13, X = c => x0 + (c - 3) / 37 * (x1 - x0), Y = e => y1 - (Math.min(ymax, Math.max(ymin, e)) - ymin) / (ymax - ymin) * (y1 - y0);
+ let g = `<svg viewBox="0 0 ${W0} ${H0}" role="img" aria-label="Đường đánh đổi lợi suất và mức giảm">`;
+ g += `<rect x="${x0}" y="${Y(12)}" width="${x1 - x0}" height="${Y(10) - Y(12)}" fill="#B5D4F4" opacity=".45"/><text x="${x0 + 6}" y="${Y(12) + 14}" font-size="12" fill="#185FA5">vùng mục tiêu 10–12%</text>`;
+ for (let e = 6; e <= 12; e += 2) g += `<line x1="${x0}" x2="${x1}" y1="${Y(e)}" y2="${Y(e)}" stroke="var(--line)" stroke-width=".6"/><text x="${x0 - 6}" y="${Y(e) + 4}" text-anchor="end" font-size="11" fill="var(--sub)">${e}%</text>`;
+ for (let c = 5; c <= 40; c += 5) g += `<text x="${X(c)}" y="${y1 + 16}" text-anchor="middle" font-size="11" fill="var(--sub)">−${c}%</text>`;
+ g += `<text x="${(x0 + x1) / 2}" y="${H0 - 2}" text-anchor="middle" font-size="11" fill="var(--sub)">mức giảm tối đa chịu được</text>`;
+ g += `<polyline fill="none" stroke="#185FA5" stroke-width="2.5" points="${pts.map(([c, e]) => X(c).toFixed(1) + "," + Y(e).toFixed(1)).join(" ")}"/>`;
+ g += `<line x1="${X(cap)}" x2="${X(cap)}" y1="${y0}" y2="${y1}" stroke="#042C53" stroke-dasharray="4 3"/><circle cx="${X(cap)}" cy="${Y(my.e)}" r="6" fill="#042C53"/><text x="${X(cap) + (cap > 28 ? -10 : 10)}" y="${Y(my.e) + 18}" text-anchor="${cap > 28 ? "end" : "start"}" font-size="12" font-weight="700" fill="var(--ink)">bạn: ${f1(my.e)}</text>`;
+ $("awFront").innerHTML = g + `</svg>`;
+ /* dự phóng */
+ const dca = num(ip.dca), inf = 4;
+ if (T > 0 || dca > 0) { const fv = (y, a) => { const m = Math.pow(1 + a / 100, 1 / 12) - 1, n = y * 12; return T * Math.pow(1 + m, n) + dca * (Math.pow(1 + m, n) - 1) / m; };
+  const rows = [10, 20, 25].map(y => `<tr><td>${y} năm</td><td>${short(fv(y, my.e))}</td><td>${short(fv(y, my.e) / Math.pow(1 + inf / 100, y))}</td><td>${short(fv(y, 10))}</td></tr>`).join("");
+  $("awProj").innerHTML = `<table class="awtb"><tr><th>Nếu giữ kỷ luật</th><th>Theo danh mục của bạn (${f1(my.e)})</th><th>Theo sức mua hôm nay</th><th>Nếu đạt 10%</th></tr>${rows}</table><p class="note">Tính từ số tiền hiện tại trong 5 quỹ${dca > 0 ? ` và góp ${dca.toLocaleString("vi-VN")} triệu mỗi tháng` : ""}, lãi nhập gốc hằng tháng, lạm phát giả định 4%/năm. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>`;
+ } else $("awProj").innerHTML = `<p class="note">Nhập số tiền ở tab Danh mục hoặc số tiền góp mỗi tháng ở hồ sơ để xem giá trị dự kiến sau 10, 20, 25 năm.</p>`;
+ /* giả định */
+ $("awAs").innerHTML = `<table class="awtb"><tr><th>Thành phần trong quỹ</th><th>Lợi suất kỳ vọng</th><th>Biến động/năm</th></tr>${AWL.map((l, j) => `<tr><td>${l}</td><td>${f1(AW.r[j])}</td><td>${f1(AW.v[j])}</td></tr>`).join("")}</table>
+  <ul class="note" style="margin:8px 0 0 18px;padding:0">${AWL.map((l, j) => `<li><b>${l}:</b> ${AW.why[j]}</li>`).join("")}</ul>
+  <table class="awtb"><tr><th>Quỹ</th><th>Cổ phiếu</th><th>Trái phiếu</th><th>Tiền</th><th>Lợi suất kỳ vọng</th></tr>${S.funds.map(f => `<tr><td>${esc(f.name)}</td>${fmix(f.id).map(v => `<td>${pct(v, 0)}</td>`).join("")}<td>${f1(awE({[f.id]:100}))}</td></tr>`).join("")}</table>
+  <table class="awtb"><tr><th>Kịch bản xấu (1 năm)</th>${AWL.map(l => `<th>${l}</th>`).join("")}</tr>${AW.rg.map(([n, s]) => `<tr><td>${n}</td>${s.map(v => `<td>${v > 0 ? "+" : ""}${v}%</td>`).join("")}</tr>`).join("")}</table>
+  <p class="note">Tỷ trọng cổ phiếu, trái phiếu, tiền của từng quỹ lấy từ báo cáo tháng gần nhất (tab So sánh). Lợi suất là trung bình dài hạn, không phải năm nào cũng đạt; các con số là giả định do AI chọn dựa trên dữ liệu lịch sử nêu trên, không phải dự báo có bảo đảm và không phải tư vấn đầu tư có giấy phép. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>`;
+ renderIp(ip, ipr, tw, curW, T, cap);
 }
+function ipScore(ip) {
+ if (["goal","hor","exp"].some(k => ip[k] === undefined || ip[k] === "") || !(num(ip.tol) > 0)) return null;
+ const t = num(ip.tol), tl = t < 10 ? 0 : t < 20 ? 1 : t < 30 ? 2 : 3, sc = +ip.goal + +ip.hor + +ip.exp + tl;
+ return {sc, k: ip.hor === "0" ? "safe" : sc <= 3 ? "safe" : sc <= 6 ? "bal" : "grow"};
+}
+function renderIp(ip, ipr, tw, curW, T, cap) {
+ const f = $("ipForm");
+ f.querySelectorAll("[data-k]").forEach(el => { const k = el.dataset.k; if (document.activeElement !== el) el.value = ip[k] ?? ""; el.onchange = el.oninput = () => { P().ip[k] = el.value; if (k === "tol") delete P().awcap; save(); renderMacroLater(); }; });
+ const out = [];
+ if (!ipr) out.push(`<div class="ipbox">Điền đủ mục tiêu, thời gian, mức giảm chịu được và kinh nghiệm để app tính khẩu vị. Hiện đang dùng giới hạn giảm ${cap}%.</div>`);
+ else out.push(`<div class="ipbox">Khẩu vị phù hợp: <b class="big">${RISK[ipr.k].n}</b> (điểm ${ipr.sc}/10). Danh mục mục tiêu bên dưới dùng giới hạn giảm <b>${cap}%</b>.</div>`);
+ if (ip.hor === "0") out.push(`<div class="ipbox ipwarn"><b>Lưu ý:</b> tiền cần dùng trong dưới 1 năm không nên để ở quỹ cổ phiếu. Nên để ở tiền gửi, ngoài 5 quỹ này.</div>`);
+ const ef = num(ip.ef), sp = num(ip.spend);
+ if (ip.ef !== undefined && ip.ef !== "" && ef < 6) out.push(`<div class="ipbox ipwarn"><b>Ưu tiên trước:</b> quỹ dự phòng mới đủ ${ef.toLocaleString("vi-VN")} tháng, nên có ít nhất 6 tháng.${sp > 0 ? ` Cần thêm khoảng <b>${((6 - ef) * sp).toLocaleString("vi-VN", {maximumFractionDigits:1})} triệu</b> ở tiền gửi, trước khi góp thêm vào quỹ cổ phiếu.` : " Nhập chi tiêu mỗi tháng để app tính số tiền cần thêm."}</div>`);
+ const dca = num(ip.dca);
+ if (dca > 0) { const ids = S.funds.map(f => f.id), cur = id => curW ? (curW[id] || 0) * T / 100 : 0, need = ids.map(id => Math.max(0, (T + dca) * (tw[id] || 0) / 100 - cur(id))), sn = need.reduce((a, b) => a + b, 0), sh = sn > 0 ? need.map(v => v / sn) : ids.map(id => (tw[id] || 0) / 100);
+  out.push(`<div class="ipbox"><b>Góp ${dca.toLocaleString("vi-VN")} triệu mỗi tháng, nên chia:</b> ${ids.map((id, i) => sh[i] > 0.005 ? `${esc(fundOf(id).name)} ${(dca * sh[i]).toLocaleString("vi-VN", {maximumFractionDigits:1})} triệu` : "").filter(Boolean).join(" · ")}. ${curW ? "Ưu tiên quỹ đang thiếu so với mục tiêu 12 tháng tới, để danh mục tự cân bằng mà không phải bán." : ""} <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></div>`); }
+ $("ipRes").innerHTML = out.join("");
+}
+let ipT = 0; const renderMacroLater = () => { clearTimeout(ipT); ipT = setTimeout(renderMacro, 250); };
+function renderLog() {
+ const fv = v => v === null || v === undefined ? "–" : (v > 0 ? "+" : "") + pct(v, 1);
+ $("mLog").innerHTML = (MAC.log || []).map(l => `<tr><td>${esc(l.d)}</td><td>${esc(l.v)}</td><td class="r">${l.sc > 0 ? "+" : ""}${l.sc}</td><td class="r">${l.pr.join(" / ")}%</td><td class="r">${l.vn.toLocaleString("vi-VN")}<br><small class="note">${esc(l.vnd)}</small></td><td class="r">${fv(l.r3)}</td><td class="r">${fv(l.r6)}</td><td class="r">${fv(l.r12)}</td><td>${l.r12 === null || l.r12 === undefined ? "Chưa đến hạn" : ((l.v === "Nghiêng tích cực" && l.r12 > 5) || (l.v === "Nghiêng phòng thủ" && l.r12 < -5) || (l.v === "Trung tính" && Math.abs(l.r12) <= 10) ? "Đúng" : "Sai")}</td></tr>`).join("");
+ $("mBt").textContent = "Kiểm chứng trên dữ liệu lịch sử: " + (MAC.bt || "–");
+}
+renderLog();
 renderMacroStatic();
 
 /* ---------- nhật ký ---------- */
