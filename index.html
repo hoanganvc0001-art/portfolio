@@ -202,6 +202,52 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hin .n{margin-left:auto;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hin .n.up{color:light-dark(#1a7f4b,#7fd8a6)}.hin .n.dn{color:var(--warn)}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding:16px}.rt{align-items:flex-start}}
+.msum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:14px}
+.msum p{margin:0 0 8px;font-size:15px}.msum p:last-child{margin:0}
+.mlights{display:flex;gap:10px}
+.mlt{text-align:center;min-width:76px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 8px}
+.mlt i{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 6px}
+.mlt b{display:block;font-size:26px;line-height:1}.mlt small{font-size:12px;color:var(--sub)}
+.mgz{display:inline-block;font-size:11.5px;font-weight:600;color:light-dark(#7a5a00,#f2cf7a);background:light-dark(#fbefd6,#3a2c0a);border:1px solid light-dark(#edd39b,#6b5214);border-radius:6px;padding:1px 6px;vertical-align:1px}
+.mgrp{margin:20px 0 8px;font-size:13px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mc{border:1px solid var(--line);border-top-width:5px;border-radius:14px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.mc.g{border-top-color:#1a7f4b}.mc.y{border-top-color:#E5A029}.mc.r{border-top-color:#b42318}.mc.n{border-top-color:var(--st)}
+.mch{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.mpill{margin-left:auto;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.g .mpill{background:light-dark(#e3f4ea,#103a26);color:light-dark(#1a7f4b,#7fd8a6)}.y .mpill{background:light-dark(#fbefd6,#3a2c0a);color:light-dark(#9a6a0c,#f2cf7a)}.r .mpill{background:light-dark(#fde8e6,#3d1512);color:var(--warn)}
+.mv{font-size:27px;font-weight:700;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums}
+.mv small{font-size:14px;font-weight:600;color:var(--sub);margin-left:4px}
+.md{font-size:13px;color:var(--sub)}.md2{font-size:14px}
+.mimp{display:grid;gap:4px;font-size:13.5px;background:var(--soft);border-radius:10px;padding:8px 10px}
+.mimp div{display:flex;gap:8px}.mimp b{flex:none;width:72px}
+.msrc{font-size:12px;color:var(--sub);margin-top:auto}.msrc a{color:var(--sub)}
+.mscn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.msc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.msc.s1{border-top:5px solid #b42318}.msc.s2{border-top:5px solid var(--st)}.msc.s3{border-top:5px solid #1a7f4b}
+.msh{display:flex;justify-content:space-between;align-items:baseline}.msh b{font-size:18px}.msh span{font-size:26px;font-weight:700}
+.mpb{height:8px;background:var(--card);border-radius:4px;margin:6px 0 10px;overflow:hidden}.mpb i{display:block;height:100%;background:var(--ink)}
+.msc p{font-size:14px;margin:0 0 10px}
+.msig{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:13px}.msig ul{margin:4px 0 0;padding-left:18px}
+.mrisk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mrisk button{border-radius:999px;font-weight:600}
+.mrisk button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mal{margin-top:14px;display:grid;gap:10px}
+.malr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.mall{font-weight:700;font-size:15px;line-height:1.2}.mall small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.malb{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+.malb i{font-style:normal;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;min-width:0;overflow:hidden}
+.malb.empty{background:var(--soft);border:1px dashed var(--line);color:var(--sub);font-size:13px;align-items:center;padding:0 12px}
+.malr.hi .malb{height:44px;box-shadow:0 0 0 3px var(--ink)}.malr.hi .malb i{font-size:15px}
+.malb .st,.malleg .st{background:var(--st)}.malb .bd,.malleg .bd{background:var(--bd)}.malb .cs,.malleg .cs{background:var(--cs)}.malb .gd,.malleg .gd{background:var(--gd)}
+.malleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0 0 122px}.malleg span{display:flex;align-items:center;gap:6px}.malleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.mgap{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mgap span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--bg)}
+.mstress{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.mstress>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mstress b.big{display:block;font-size:26px;color:var(--warn);font-variant-numeric:tabular-nums}
+.mstress small{font-size:12.5px;color:var(--sub)}
+@media (max-width:760px){.msum{grid-template-columns:1fr}.mlights{justify-content:space-between}.mlt{flex:1;min-width:0}.mscn{grid-template-columns:1fr}.malr{grid-template-columns:78px minmax(0,1fr)}.malleg{margin-left:0}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw}
 #toast.on{opacity:1}
 @media(max-width:900px){.main,.two,.fcard{grid-template-columns:minmax(0,1fr)}.pic{order:-1}.pie{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.pdet{grid-column:1/-1}}
@@ -236,6 +282,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </div>
   <nav class="tabs" role="tablist">
    <button role="tab" data-tab="dash" aria-selected="true">Danh mục</button>
+   <button role="tab" data-tab="macro" aria-selected="false">Bối cảnh vĩ mô</button>
    <button role="tab" data-tab="cmp" aria-selected="false">So sánh top 10</button>
    <button role="tab" data-tab="hist" aria-selected="false">Nhật ký các tháng</button>
   </nav>
@@ -321,6 +368,57 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </section>
  </div>
 
+ <div id="v-macro" class="hide">
+  <section>
+   <h2>Bối cảnh vĩ mô và kế hoạch 12 tháng tới</h2>
+   <p class="note" id="mAsOf"></p>
+   <div class="msum">
+    <div class="mlights" id="mLights"></div>
+    <div>
+     <p><b>Bức tranh chung:</b> thế giới đang "lãi suất cao lâu hơn": TP Mỹ 10 năm trên 5%, USD mạnh, Fed có thể tăng tiếp, Mỹ áp thuế bổ sung 12,5% với hàng Việt Nam. Trong nước, GDP quý 3 tăng 9,95%, cổ phiếu rẻ (P/E 10,3 lần so với trung bình 5 năm 13,7 lần), lợi nhuận 2027 dự báo tăng khoảng 10%, và còn dòng vốn FTSE theo lịch tới 2027. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>
+     <p><b>Hàm ý 12 tháng:</b> vẫn giữ cổ phiếu là phần chính, nhưng có đệm trái phiếu, tiền và một ít vàng để chịu được cú sốc từ Mỹ và Trung Đông. Margin đang ở mức kỷ lục nên nếu thị trường giảm có thể giảm nhanh. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>
+    </div>
+   </div>
+   <div id="mCards"></div>
+  </section>
+
+  <section>
+   <h2>3 kịch bản 12 tháng tới (12/2026 – 12/2027)</h2>
+   <p class="note">Xác suất là nhận định của AI dựa trên số liệu ở trên, không có mô hình định lượng. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>
+   <div class="mscn">
+    <div class="msc s1"><div class="msh"><b>Bảo thủ</b><span>25%</span></div><div class="mpb"><i style="width:25%"></i></div>
+     <p>Fed tăng tiếp, TP Mỹ 10 năm vượt 5,25%, USD mạnh thêm, xung đột Trung Đông đẩy dầu lên trên 100 USD. Khối ngoại tiếp tục bán, margin bị giải chấp, VN-Index giảm thêm.</p>
+     <div class="msig"><b>Dấu hiệu nhận biết</b><ul><li>Fed tăng lãi suất 2 lần trở lên</li><li>Tỷ giá trung tâm vượt 26.000</li><li>Brent trên 100 USD</li><li>Khối ngoại bán ròng nhiều tháng liền</li></ul></div></div>
+    <div class="msc s2"><div class="msh"><b>Cơ sở</b><span>50%</span></div><div class="mpb"><i style="width:50%"></i></div>
+     <p>Fed tăng thêm một lần rồi dừng. TP Mỹ quanh 4,5–5%, dầu 80–90 USD. Việt Nam tăng trưởng 8–9%, lạm phát 3–4%, lợi nhuận doanh nghiệp tăng khoảng 10%. VN-Index đi ngang rồi nhích dần.</p>
+     <div class="msig"><b>Dấu hiệu nhận biết</b><ul><li>Fed giữ nguyên sau tháng 12</li><li>Tỷ giá đi ngang quanh 25.700</li><li>CPI Việt Nam dưới 4%</li><li>Khối ngoại bán ròng chậm lại</li></ul></div></div>
+    <div class="msc s3"><div class="msh"><b>Lạc quan</b><span>25%</span></div><div class="mpb"><i style="width:25%"></i></div>
+     <p>Lạm phát Mỹ hạ nhanh, Fed dừng tăng và có thể giảm lãi suất giữa 2027. USD yếu đi, dầu dưới 80 USD. Khối ngoại mua ròng trở lại, P/E VN-Index hồi về gần trung bình 5 năm.</p>
+     <div class="msig"><b>Dấu hiệu nhận biết</b><ul><li>Lạm phát lõi Mỹ dưới 2,5%</li><li>TP Mỹ 10 năm dưới 4,5%</li><li>DXY dưới 100</li><li>Khối ngoại mua ròng 2 tháng liền</li></ul></div></div>
+   </div>
+  </section>
+
+  <section>
+   <h2>Gợi ý phân bổ tài sản theo khẩu vị của bạn</h2>
+   <p class="note">Chọn khẩu vị rủi ro. Áp dụng cho phần tiền đầu tư, sau khi đã để riêng quỹ dự phòng. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></p>
+   <div class="mrisk" role="group" aria-label="Khẩu vị rủi ro" id="mRisk"></div>
+   <p class="note" id="mRiskD" style="margin-top:8px"></p>
+   <div class="mal" id="mAlloc"></div>
+   <div class="malleg"><span><i class="st"></i>Cổ phiếu</span><span><i class="bd"></i>Trái phiếu</span><span><i class="cs"></i>Tiền, tiền gửi</span><span><i class="gd"></i>Vàng</span></div>
+   <div class="mgap" id="mGap"></div>
+   <div class="mstress" id="mStress"></div>
+   <div class="mcards" style="margin-top:16px">
+    <div class="mc n"><div class="mch">Làm với 5 quỹ bạn đang có</div>
+     <div class="md2"><b>Cổ phiếu:</b> VESAF, VMEEF, VEOF. Ba quỹ trùng nhau 31–37% (xem hai vòng tròn ở tab Danh mục), nên cầm 2 quỹ là đủ.<br><b>Trái phiếu:</b> chủ yếu VFF. VIBF đã có sẵn khoảng 48% cổ phiếu, 37% trái phiếu.<br><b>Tiền:</b> tiền gửi 12 tháng hoặc phần tiền sẵn trong quỹ.<br><b>Vàng:</b> ưu tiên vàng nhẫn, tránh vàng miếng khi chênh với thế giới cao. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></div></div>
+    <div class="mc n"><div class="mch">Quy tắc giữ kỷ luật</div>
+     <div class="md2">Xem lại mỗi quý. Chỉ cân bằng lại khi một loại lệch quá 5 điểm so với tỷ trọng gợi ý. Góp thêm hằng tháng vào loại đang thiếu thay vì bán loại đang dư, để tránh phí bán. Khi dấu hiệu của một kịch bản xuất hiện rõ, chuyển dần sang tỷ trọng của kịch bản đó trong 2–3 tháng, không đổi một lần.</div></div>
+    <div class="mc r"><div class="mch">Lưu ý riêng cho bạn</div>
+     <div class="md2"><b>Quỹ dự phòng:</b> để riêng 6 tháng chi tiêu ở tiền gửi, không tính vào phân bổ trên.<br><b>Tiền cần dùng trong 12 tháng</b> không nên để ở quỹ cổ phiếu.<br><b>Phí bán chứng chỉ quỹ:</b> rút sớm thường bị tính phí. Mức phí từng quỹ: – (xem tab Biểu phí của quỹ trên Fmarket trước khi bán).</div></div>
+   </div>
+   <p class="note" style="margin-top:14px">Chỉ để tham khảo, không phải tư vấn đầu tư được cấp phép. Đèn màu, xác suất, tỷ trọng và mức lỗ giả định là nhận định của AI, chưa có đồng thuận. App không tự tải số liệu: phần này được cập nhật khi bạn yêu cầu.</p>
+  </section>
+ </div>
+
  <div id="v-cmp" class="hide">
   <section>
    <h2 id="cmpH">Quỹ đổi gì trong top 10?</h2>
@@ -355,6 +453,42 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <footer class="foot"><div class="wrap"><span class="sig"><span class="mono">JSP</span>Made by JSP</span><span id="footSrc">Dữ liệu quỹ: báo cáo các quỹ · Không phải khuyến nghị đầu tư</span></div></footer>
 <div id="toast" role="status"></div>
 
+<script id="macro-data" type="application/json">
+{
+ "asOf": "08/12/2026",
+ "groups": [
+  {"t": "Thế giới", "items": [
+   {"l": "Tăng trưởng toàn cầu (IMF)", "c": "y", "v": "3,1% → 3,4%", "u": "2026 → 2027", "d": "Lạm phát toàn cầu dự báo 4,7% năm 2026, còn 4,1% năm 2027. Rủi ro IMF nêu: xung đột leo thang, kỳ vọng về AI bị đánh giá lại, căng thẳng thương mại, nợ công.", "i": [["Cổ phiếu", "Kinh tế thế giới còn tăng nhưng nhiều rủi ro cùng lúc."], ["Trái phiếu", "Lạm phát cao giữ lãi suất toàn cầu ở mức cao."]], "s": [["IMF WEO", "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026", "13/10/2026"]]},
+   {"l": "Lãi suất Fed (Mỹ)", "c": "r", "v": "3,75–4,00", "u": "%/năm", "d": "Giữ nguyên ngày 28/10 sau lần tăng 0,25% hồi tháng 9. Họp tiếp ngày 9/12, giới phân tích dự báo tăng lên 4,25%.", "i": [["Cổ phiếu", "Fed tăng lãi suất thì USD mạnh lên, vốn ngoại dễ rút khỏi Việt Nam."], ["Trái phiếu", "Gây sức ép lên lãi suất trong nước."]], "s": [["Trading Economics", "https://tradingeconomics.com/united-states/interest-rate", "08/12/2026"]]},
+   {"l": "Lợi suất TP Mỹ 10 năm", "c": "r", "v": "5,01", "u": "%/năm", "d": "Kỳ hạn 2 năm 4,79%. Lạm phát lõi Mỹ tháng 10 tăng 2,8% so với cùng kỳ. Lạm phát chung tháng 10: – (chưa công bố chính thức), tháng 9 là 3,7%.", "i": [["Cổ phiếu", "Gửi vào TP Mỹ được 5% gần như không rủi ro, vốn bớt chảy sang thị trường mới nổi."], ["Trái phiếu", "Hạn chế khả năng lãi suất trong nước giảm."]], "s": [["Fed H.15", "https://www.federalreserve.gov/releases/h15/", "04/12/2026"], ["NewsLantern", "https://newslantern.com/news/23272/2026-11-10/bond-yields-surge-after-hotter-than-expected-us-october-inflation-data", "10/11/2026"]]},
+   {"l": "Chỉ số USD (DXY)", "c": "r", "v": "104,65", "u": "điểm", "d": "Tăng khoảng 5,6% so với một năm trước. Biến động 4 tuần qua: – (nguồn ghi mâu thuẫn).", "i": [["Cổ phiếu", "USD mạnh gây áp lực lên tỷ giá và dòng vốn ngoại."], ["Trái phiếu", "NHNN khó hạ lãi suất khi tỷ giá căng."]], "s": [["Trading Economics", "https://tradingeconomics.com/dxy:cur", "07/12/2026"]]},
+   {"l": "Trung Quốc", "c": "y", "v": "49,4", "u": "PMI sản xuất T11", "d": "Tăng 0,1 điểm so với tháng 10 nhưng vẫn dưới 50, tức sản xuất đang co hẹp nhẹ. Tăng trưởng GDP quý 3: –.", "i": [["Cổ phiếu", "Trung Quốc yếu làm giảm nhu cầu hàng hoá, ảnh hưởng nhóm thép, hoá chất."], ["Trái phiếu", "Giá hàng hoá thấp giúp lạm phát Việt Nam dễ chịu hơn."]], "s": [["Chính phủ Trung Quốc (NBS)", "https://english.www.gov.cn/archive/statistics/202611/30/content_WS6b0d15f0c6d00ca5f9a0ea7c.html", "30/11/2026"]]},
+   {"l": "Thuế Mỹ với hàng Việt Nam", "c": "y", "v": "+12,5", "u": "% thuế bổ sung", "d": "Thuế theo Mục 301, áp lên toàn bộ hàng hoá trừ mặt hàng miễn trừ, hiệu lực từ 24/7/2026.", "i": [["Cổ phiếu", "Nhóm xuất khẩu sang Mỹ (dệt may, đồ gỗ, thuỷ sản) chịu áp lực biên lợi nhuận."], ["Trái phiếu", "Xuất khẩu chậm lại có thể làm tỷ giá căng hơn."]], "s": [["DN Kinh tế xanh", "https://doanhnghiepkinhtexanh.vn/hang-viet-xuat-khau-sang-my-chiu-thue-bo-sung-125-theo-quyet-dinh-moi-cua-ustr-a51682.html", "29/07/2026"]]},
+   {"l": "Giá dầu Brent", "c": "y", "v": "89,4", "u": "USD/thùng", "d": "WTI 81 USD. Giảm 4 phiên liên tiếp vì lo dư cung, dù có các vụ tấn công tàu dầu ở eo biển Hormuz liên quan xung đột Iran.", "i": [["Cổ phiếu", "Dầu cao làm tăng chi phí, nhưng có lợi cho nhóm dầu khí."], ["Trái phiếu", "Dầu tăng mạnh sẽ đẩy lạm phát Việt Nam lên."]], "s": [["HDFC Sky", "https://hdfcsky.com/news/brent-crude-oil-price-today-december-8-2026-brent-slips-below-90-as-supply-glut-looms", "08/12/2026"]]},
+   {"l": "Vàng thế giới", "c": "g", "v": "3.778", "u": "USD/ounce", "d": "Bình quân tháng 11 giảm 6,03% so với tháng 10, nhưng bình quân 11 tháng vẫn cao hơn cùng kỳ 32,25%.", "i": [["Vai trò", "Phòng thủ khi xung đột hoặc khủng hoảng, ít đi cùng chiều với cổ phiếu."]], "s": [["Báo Gia Lai", "https://baogialai.com.vn/gia-vang-ngay-8-12-vang-mieng-vang-nhan-dong-loat-giam-post607228.html", "08/12/2026"], ["Nhân Dân", "https://nhandan.vn/chi-so-gia-tieu-dung-11-thang-nam-2026-tang-444-post1007250.html", "11/2026"]]}
+  ]},
+  {"t": "Việt Nam: lãi suất và tiền tệ", "items": [
+   {"l": "Lãi suất NHNN (OMO)", "c": "y", "v": "4,5", "u": "%/năm", "d": "Lãi suất cho vay qua kênh OMO tuần 30/11–4/12. Lãi suất qua đêm liên ngân hàng 4,5%, giảm 1,5 điểm so với tuần trước.", "i": [["Cổ phiếu", "Tiền rẻ hơn thì dễ chảy vào chứng khoán."], ["Trái phiếu", "Lãi suất ổn định giữ giá trái phiếu ổn định."]], "s": [["TT Tài chính Tiền tệ", "https://thitruongtaichinhtiente.vn/thi-truong-tien-te-tuan-dau-thang-12-thanh-khoan-on-dinh-loi-suat-trai-phieu-it-bien-dong-87567.html", "04/12/2026"]]},
+   {"l": "Tỷ giá USD/VND", "c": "y", "v": "25.689", "u": "đồng (trung tâm)", "d": "Vietcombank bán ra 26.200 đồng. Mức tăng từ đầu năm: –", "i": [["Cổ phiếu", "Tỷ giá tăng nhanh làm nhà đầu tư nước ngoài lỗ khi đổi tiền nên họ bán ra."], ["Trái phiếu", "NHNN có thể phải giữ lãi suất cao để giữ giá đồng tiền."]], "s": [["TT Tài chính Tiền tệ", "https://thitruongtaichinhtiente.vn/ngay-8-12-ty-gia-trung-tam-tiep-tuc-giam-87591.html", "08/12/2026"]]},
+   {"l": "Lạm phát (CPI)", "c": "g", "v": "+3,14", "u": "% so với cùng kỳ", "d": "Tháng 11 giảm 1,41% so với tháng 10 nhờ giá xăng dầu. Bình quân 11 tháng tăng 4,44%. Lạm phát cơ bản tăng 3,68%.", "i": [["Cổ phiếu", "Lạm phát giảm thì bớt lo phải tăng lãi suất."], ["Trái phiếu", "Lãi thực nhận sau lạm phát tốt lên."]], "s": [["Nhân Dân (Cục Thống kê)", "https://nhandan.vn/chi-so-gia-tieu-dung-11-thang-nam-2026-tang-444-post1007250.html", "11/2026"]]},
+   {"l": "Tín dụng và vay margin", "c": "y", "v": "14,4", "u": "% tín dụng đến T11", "d": "Dư nợ cho vay ký quỹ (margin) toàn ngành khoảng 447.900 tỷ đồng ngày 30/9, mức kỷ lục, quý 3 chỉ tăng 1,2%.", "i": [["Cổ phiếu", "Margin cao thì khi thị trường giảm dễ có bán giải chấp dây chuyền."], ["Trái phiếu", "Tín dụng tăng nhanh tạo áp lực huy động, lãi suất khó giảm."]], "s": [["Vietnambiz (NHNN)", "https://vietnambiz.vn/nhnn-tang-truong-tin-dung-den-cuoi-thang-11-dat-144-2026122214133130.htm", "03/12/2026"], ["Báo Tin tức (SHS)", "https://baotintuc.vn/du-no-cho-vay-ky-quy-lap-ky-luc-loi-nhuan-nganh-chung-khoan-van-chiu-suc-ep-post1400275.html", "05/11/2026"]]},
+   {"l": "Lợi suất TPCP 10 năm", "c": "g", "v": "4,40", "u": "%/năm", "d": "Giảm 0,03 điểm trong tuần. Phiên đấu thầu ngày 2/12 trúng thầu 4,33%.", "i": [["Cổ phiếu", "Lãi suất dài hạn thấp hỗ trợ định giá cổ phiếu."], ["Trái phiếu", "Ổn định, ít rủi ro giảm giá."]], "s": [["TT Tài chính Tiền tệ", "https://thitruongtaichinhtiente.vn/thi-truong-tien-te-tuan-dau-thang-12-thanh-khoan-on-dinh-loi-suat-trai-phieu-it-bien-dong-87567.html", "04/12/2026"]]}
+  ]},
+  {"t": "Việt Nam: tăng trưởng và chứng khoán", "items": [
+   {"l": "Tăng trưởng GDP", "c": "g", "v": "9,95", "u": "% quý 3/2026", "d": "9 tháng tăng 9,01%. Mục tiêu cả năm: tăng trưởng hai con số.", "i": [["Cổ phiếu", "Lợi nhuận doanh nghiệp có nền tốt để tăng."], ["Trái phiếu", "Tăng nóng có thể kéo lạm phát và lãi suất lên."]], "s": [["VietnamPlus (Cục Thống kê)", "https://en.vietnamplus.vn/vietnam-posts-gdp-growth-of-995-in-q3-post353039.vnp", "03/10/2026"]]},
+   {"l": "Lợi nhuận doanh nghiệp 2027", "c": "g", "v": "+10,1", "u": "% dự báo", "d": "SSI Research dự báo lợi nhuận doanh nghiệp niêm yết 2027 tăng 10,1%, P/E dự phóng 2027 là 10,7 lần, mục tiêu VN-Index 1.940 điểm (kịch bản cơ sở).", "i": [["Cổ phiếu", "P/E thấp đi kèm lợi nhuận còn tăng thì mới là cổ phiếu rẻ thật."], ["Trái phiếu", "Doanh nghiệp làm ăn tốt thì rủi ro trái phiếu doanh nghiệp giảm."]], "s": [["VnEconomy (SSI Research)", "https://vneconomy.vn/vn-index-co-the-dat-1940-diem-trong-nam-2027-loi-nhuan-doanh-nghiep-du-bao-tang-10.htm", "13/10/2026"]]},
+   {"l": "Định giá VN-Index (P/E)", "c": "g", "v": "10,3", "u": "lần", "d": "Trung bình 5 năm 13,7 lần. Trung bình 10 năm: –. VN-Index đóng tuần ngày 4/12 ở 1.659,55 điểm.", "i": [["Cổ phiếu", "Rẻ hơn trung bình, thuận cho người cầm dài hạn."], ["Trái phiếu", "Không ảnh hưởng trực tiếp."]], "s": [["Báo Pháp luật (ABS)", "https://doanhnhan.baophapluat.vn/dinh-gia-vn-index-lui-ve-p-e-10-3-lan-va-ky-vong-nhip-hoi-phuc-ky-thuat-thu-thach-moc-1-700-diem-trong-tuan-dau-thang-12.html", "27/11/2026"]]},
+   {"l": "Khối ngoại", "c": "r", "v": "−3.200", "u": "tỷ đồng / tuần", "d": "Bán ròng trên HOSE tuần 30/11–4/12, riêng ngày 2/12 bán 1.510 tỷ. Lũy kế từ đầu năm: –", "i": [["Cổ phiếu", "Áp lực bán lên nhóm vốn hoá lớn như ngân hàng, HPG, MWG, đều là mã lớn trong quỹ của bạn."], ["Trái phiếu", "Không ảnh hưởng trực tiếp."]], "s": [["Tin nhanh Chứng khoán", "https://www.tinnhanhchungkhoan.vn/vn-index-no-luc-hoi-phuc-dong-tien-van-dung-ngoai-post402696.html", "07/12/2026"]]},
+   {"l": "Nâng hạng FTSE", "c": "g", "v": "Đã nâng hạng", "u": "từ 21/9/2026", "d": "Lên thị trường mới nổi thứ cấp. Vốn quỹ chỉ số vào theo 4 đợt (10%, 20%, 35%, 35%), xong trong năm 2027.", "i": [["Cổ phiếu", "Còn các đợt vốn ngoại vào theo lịch, có thể đỡ cho đợt bán ròng hiện tại."], ["Trái phiếu", "Không ảnh hưởng trực tiếp."]], "s": [["Fili", "https://fili.vn/2026/04/nong-viet-nam-chinh-thuc-duoc-ftse-russell-nang-hang-len-thi-truong-moi-noi-830-1424591.htm", "08/04/2026"]]}
+  ]},
+  {"t": "Kênh khác: so sánh để quyết định", "items": [
+   {"l": "Gửi tiết kiệm 12 tháng", "c": "y", "v": "5,4", "u": "%/năm (Big4)", "d": "Vietcombank, BIDV, VietinBank, Agribank đều 5,4%. Một số ngân hàng nhỏ tới 7,5%.", "i": [["So sánh", "P/E 10,3 tương đương lợi nhuận doanh nghiệp khoảng 9,7% giá cổ phiếu mỗi năm, cao hơn tiền gửi. (Thông tin không rõ ràng) - Kết quả do AI suy luận"]], "s": [["Ngôi Sao", "https://ngoisao.vn/theo-dong-su-kien/tin-nong-trong-ngay/lai-suat-ngan-hang-hom-nay-5-12-nhom-big4-cao-nhat-dat-55-nam-mot-ngan-hang-co-muc-huong-8--9-d496886.html", "05/12/2026"]]},
+   {"l": "Vàng miếng SJC", "c": "r", "v": "136,5", "u": "triệu/lượng (bán)", "d": "Mua vào 132,5 triệu. Giá SJC cao hơn giá thế giới quy đổi khoảng 17 triệu/lượng.", "i": [["Lưu ý", "Mua vàng miếng lúc này là trả thêm khoảng 12% so với giá thế giới, cộng chênh mua bán 4 triệu."]], "s": [["Báo Gia Lai", "https://baogialai.com.vn/gia-vang-ngay-8-12-vang-mieng-vang-nhan-dong-loat-giam-post607228.html", "08/12/2026"]]}
+  ]}
+ ],
+ "missing": "Chưa tra được số đáng tin: tăng trưởng GDP Trung Quốc quý 3, dự trữ ngoại hối Việt Nam, chỉ số VIX, lũy kế khối ngoại từ đầu năm, phí bán của từng quỹ."
+}
+</script>
 <script id="fund-data" type="application/json">
 {
  "ver": "2026-12-08c",
@@ -1315,6 +1449,47 @@ function drawSlope() {
 const slopeRO = new ResizeObserver(drawSlope); slopeRO.observe($("slope"));
 $("cmpPrev").onchange = e => { cmpPrevIdx = +e.target.value; renderCmp(); };
 
+/* ---------- bối cảnh vĩ mô ---------- */
+const MAC = JSON.parse(document.getElementById("macro-data").textContent);
+const SCN = [["bear","Bảo thủ",.25],["base","Cơ sở",.5],["bull","Lạc quan",.25]];
+const RISK = {
+ safe:{n:"Thận trọng", d:"Ưu tiên giữ vốn. Hợp nếu bạn sẽ cần một phần tiền trong 1–3 năm hoặc khó ngủ khi danh mục giảm 10%.", a:{bear:[25,45,20,10], base:[40,40,12,8], bull:[50,35,10,5]}},
+ bal:{n:"Cân bằng", d:"Chấp nhận dao động vừa phải để tăng trưởng. Hợp nếu bạn cầm ít nhất 3 năm và chịu được giảm khoảng 15–20%.", a:{bear:[40,35,15,10], base:[60,25,8,7], bull:[75,15,5,5]}},
+ grow:{n:"Tăng trưởng", d:"Ưu tiên tăng trưởng dài hạn. Hợp nếu bạn cầm từ 5 năm trở lên và chịu được giảm 25% mà không bán.", a:{bear:[55,25,12,8], base:[75,15,5,5], bull:[85,8,2,5]}}};
+const SHOCK = [-30, -3, 5, 10]; /* giả định kịch bản Bảo thủ: cổ phiếu, trái phiếu, tiền, vàng (%) */
+const MK = ["st","bd","cs","gd"], ML = ["Cổ phiếu","Trái phiếu","Tiền","Vàng"];
+function renderMacroStatic() {
+ $("mAsOf").textContent = `Cập nhật ${MAC.asOf}. Bấm tên nguồn để đọc bài gốc. Ô ghi "–" là chưa tra được số đáng tin.`;
+ const all = MAC.groups.flatMap(g => g.items), n = c => all.filter(x => x.c === c).length;
+ $("mLights").innerHTML = [["#1a7f4b","g","Thuận lợi"],["#E5A029","y","Theo dõi"],["#b42318","r","Bất lợi"]].map(([col, c, l]) => `<div class="mlt"><i style="background:${col}"></i><b>${n(c)}</b><small>${l}</small></div>`).join("");
+ const pl = {g:"● Thuận lợi", y:"● Theo dõi", r:"● Bất lợi"};
+ $("mCards").innerHTML = MAC.groups.map(g => `<div class="mgrp">${esc(g.t)}</div><div class="mcards">` + g.items.map(x => `<div class="mc ${x.c}"><div class="mch">${esc(x.l)}<span class="mpill">${pl[x.c]}</span></div>
+  <div class="mv">${esc(x.v)}<small>${esc(x.u)}</small></div><div class="md">${esc(x.d)}</div>
+  <div class="mimp">${x.i.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
+  <div class="msrc">Nguồn: ${x.s.map(([a, u, d]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>, ${esc(d)}`).join("; ")}</div></div>`).join("") + `</div>`).join("") +
+  (MAC.missing ? `<p class="note" style="margin-top:12px">${esc(MAC.missing)}</p>` : "");
+}
+const bar = (a, cls) => `<div class="malb">${a.map((v, i) => v > 0 ? `<i class="${MK[i]}" style="flex:${v}">${v >= 4 ? pct(v, 0) : ""}</i>` : "").join("")}</div>`;
+function renderMacro() {
+ const p = P(), rk = RISK[p.risk] ? p.risk : "bal", R = RISK[rk];
+ $("mRisk").innerHTML = Object.entries(RISK).map(([k, o]) => `<button data-k="${k}" aria-pressed="${k === rk}">${o.n}</button>`).join("");
+ $("mRisk").querySelectorAll("button").forEach(b => b.onclick = () => { P().risk = b.dataset.k; save(); renderMacro(); });
+ $("mRiskD").textContent = R.d;
+ const W = MK.map((_, i) => SCN.reduce((s, [k, , pr]) => s + pr * R.a[k][i], 0));
+ const Wr = W.map(Math.round); Wr[0] += 100 - Wr.reduce((a, b) => a + b, 0);
+ const r = calc(), T = r.total, cur = T ? [r.cls.st, r.cls.bd, r.cls.cs, r.cls.gd || 0].map(v => v / T * 100) : null;
+ $("mAlloc").innerHTML = SCN.map(([k, l, pr]) => `<div class="malr"><div class="mall">${l}<small>xác suất ${pct(pr * 100, 0)}</small></div>${bar(R.a[k])}</div>`).join("") +
+  `<div class="malr hi"><div class="mall">Gợi ý<small>theo xác suất</small></div>${bar(Wr)}</div>` +
+  `<div class="malr"><div class="mall">Của bạn<small>hiện tại</small></div>${cur ? bar(cur.map(v => Math.round(v))) : `<div class="malb empty">– · Nhập số tiền ở tab Danh mục để so sánh</div>`}</div>`;
+ $("mGap").innerHTML = cur ? cur.map((v, i) => { const d = v - W[i]; return `<span><b>${ML[i]}</b> ${Math.abs(d) < 2 ? "gần đúng gợi ý" : (d > 0 ? "cao hơn" : "thấp hơn") + " gợi ý " + Math.round(Math.abs(d)) + " điểm"}</span>`; }).join("") : "";
+ const loss = a => a.reduce((s, v, i) => s + v * SHOCK[i] / 100, 0);
+ const lw = loss(W), lc = cur ? loss(cur) : null;
+ $("mStress").innerHTML = `<div><small>Nếu xảy ra kịch bản Bảo thủ, danh mục theo gợi ý có thể giảm tạm thời khoảng</small><b class="big">${pct(lw, 0)}</b>${T ? `<small>≈ ${short(T * lw / 100)} trên số tiền hiện tại</small>` : ""}</div>` +
+  `<div><small>Danh mục hiện tại của bạn có thể giảm khoảng</small><b class="big">${lc === null ? "–" : pct(lc, 0)}</b>${lc !== null ? `<small>≈ ${short(T * lc / 100)}</small>` : ""}</div>` +
+  `<div><small>Giả định dùng để tính</small><div style="font-size:13px;margin-top:4px">Cổ phiếu −30%, trái phiếu −3%, tiền +5%, vàng +10% trong kịch bản xấu. <span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span></div></div>`;
+}
+renderMacroStatic();
+
 /* ---------- nhật ký ---------- */
 $("snapBtn").onclick = () => {
  if (!calc().total) return toast("Danh mục đang 0 đ, hãy nhập tài sản trước");
@@ -1356,12 +1531,13 @@ $("ul").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().
 
 /* ---------- tab ---------- */
 function showTab(t) {
- ["dash","cmp","hist"].forEach(x => $("v-" + x).classList.toggle("hide", x !== t));
+ ["dash","macro","cmp","hist"].forEach(x => $("v-" + x).classList.toggle("hide", x !== t));
  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+ if (t === "macro") renderMacro();
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
-function renderAll() { fixActive(); renderProfiles(); renderInputs(); renderResults(); renderHist(); renderCmp(); renderMtx();
+function renderAll() { fixActive(); renderProfiles(); renderInputs(); renderResults(); renderHist(); renderCmp(); renderMtx(); renderMacro();
  $("saveNote").textContent = docRef && remoteRead ? "Dữ liệu tự lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn thấy. Bản sao lưu dùng để cất giữ thêm." : "Dữ liệu chỉ lưu trên trình duyệt của máy này, máy khác không thấy. Hãy tải file sao lưu định kỳ để không mất, và mở file đó trên máy khác để chuyển dữ liệu."; }
 renderAll();
 if (synced) { save(); toast("Đã nạp dữ liệu quỹ mới nhất (" + DEF.ver + ")"); synced = false; }
