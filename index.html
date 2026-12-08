@@ -897,8 +897,6 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 {
 const DEF = JSON.parse(document.getElementById("fund-data").textContent);
 const AS_OF = DEF.asOf, DEFAULT_FUNDS = DEF.funds;
-const SAMPLE_AMT = {VESAF:50e6, VMEEF:30e6, VEOF:20e6, VIBF:40e6, VFF:60e6};
-const SAMPLE_EXT = [{id:1, type:"stock", name:"FPT", sec:"Công nghệ và thông tin", qty:200, price:95000}, {id:2, type:"dep", name:"Tiền gửi tiết kiệm", sec:"", qty:1, price:50000000}];
 const TYPES = {stock:["Cổ phiếu tự mua","st"], bond:["Trái phiếu tự mua","bd"], dep:["Tiền gửi, tiền mặt","cs"], gold:["Vàng","gd"], other:["Khác","ot"]};
 const CLS = [["st","Cổ phiếu","var(--st)"],["bd","Trái phiếu","var(--bd)"],["cs","Tiền và tiền gửi","var(--cs)"],["gd","Vàng","var(--gd)"],["ot","Khác","var(--ot)"]];
 const CLS_HEX = {st:"#185FA5", bd:"#1D9E8F", cs:"#E5A029", gd:"#C9A227", ot:"#9AA5B1"};
@@ -907,7 +905,7 @@ const KEY = "soichieu_quy_v1";
 const clone = o => JSON.parse(JSON.stringify(o));
 const newProfile = () => ({amounts:{}, ext:[], alerts:{tk:5, sec:25}, hist:[], sample:false});
 
-let S = {v:3, dataVer:DEF.ver, active:"Của tôi", profiles:{"Của tôi":{...newProfile(), amounts:{...SAMPLE_AMT}, ext:clone(SAMPLE_EXT), sample:true}}, funds:clone(DEFAULT_FUNDS), asOf:AS_OF};
+let S = {v:3, dataVer:DEF.ver, active:"Của tôi", profiles:{"Của tôi":newProfile()}, funds:clone(DEFAULT_FUNDS), asOf:AS_OF};
 let filter = "ALL", docRef = null, remoteRead = false;
 
 const $ = id => document.getElementById(id);
@@ -1054,7 +1052,7 @@ function renderResults() {
  const P100 = k => T ? C[k] / T * 100 : 0;
  const parts = CLS.filter(([k]) => P100(k) >= .5).map(([k, l]) => `${pct(P100(k), 0)} ${l.toLowerCase()}`);
  $("title").textContent = T ? `Bạn đang nắm ${parts.join(", ")}` : "Soi chiếu danh mục quỹ";
- $("lede").textContent = T ? `Tổng ${vnd(T)} · ${r.per.filter(x => x.amt > 0 && x.f.id !== OWN).length} quỹ${r.ex.amt ? " và " + r.ex.items.length + " tài sản ngoài quỹ" : ""} · hồ sơ "${S.active}"` : "Nhập số chứng chỉ quỹ và tài sản ngoài quỹ để xem bạn thực sự sở hữu gì.";
+ $("lede").textContent = T ? `Tổng ${vnd(T)} · ${r.per.filter(x => x.amt > 0 && x.f.id !== OWN).length} quỹ${r.ex.amt ? " và " + r.ex.items.length + " tài sản ngoài quỹ" : ""} · hồ sơ "${S.active}"` : "Nhập số tiền ở từng quỹ và tài sản ngoài quỹ để xem bạn thực sự sở hữu gì.";
  $("lgGd").classList.toggle("hide", !C.gd); $("lgOt").classList.toggle("hide", !C.ot);
  $("bigbar").innerHTML = T ? CLS.map(([k, l]) => { const v = P100(k); return v > 0 ? `<div class="seg s-${k}" style="width:${v}%" title="${l} ${pct(v)}">${v >= 9 ? pct(v, 0) : ""}</div>` : ""; }).join("") : `<div class="empty" style="flex:1">Chưa có tài sản nào</div>`;
  const maxA = Math.max(1, ...r.per.map(x => x.amt));

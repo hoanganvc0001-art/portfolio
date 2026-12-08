@@ -16,3 +16,6 @@
 
 ## Cài lên điện thoại
 Mở link GitHub Pages của repo bằng Safari (iPhone) hoặc Chrome (Android), chọn Chia sẻ → Thêm vào MH chính / Cài đặt ứng dụng.
+
+## Quyền riêng tư
+Mã nguồn không chứa số tiền hay tài sản của bất kỳ ai: hồ sơ mặc định để trống. Số liệu cá nhân chỉ nằm trong trình duyệt của người dùng và không bao giờ được commit vào repo.
