@@ -1,0 +1,18 @@
+# Portfolio
+
+Ứng dụng web soi chiếu xuyên thấu danh mục chứng chỉ quỹ mở: nhập số tiền ở từng quỹ, xem bạn thực sự đang nắm cổ phiếu, trái phiếu, tiền và từng mã nào.
+
+## Tính năng
+- Bóc tách từng quỹ theo tỷ trọng cổ phiếu, trái phiếu, tiền; cộng gộp top 10 của mọi quỹ và tài sản tự nắm (cổ phiếu, trái phiếu, tiền gửi, vàng).
+- Biểu đồ tròn 15 mã lớn nhất, xem theo ngành, quỹ, loại tài sản; bấm để xem chi tiết.
+- Cảnh báo tập trung theo ngưỡng một mã, một ngành.
+- So sánh top 10 của từng quỹ giữa các kỳ: mã mới vào, bị loại, tăng, giảm.
+- Nhiều hồ sơ, nhật ký theo tháng, sao lưu ra file.
+
+## Dữ liệu
+- Dữ liệu quỹ mặc định nằm trong khối `<script id="fund-data">` của `index.html`. Đổi `ver` thì app tự áp dữ liệu mới cho người dùng.
+- Dữ liệu của người dùng chỉ lưu trong trình duyệt (localStorage). Dùng nút Tải file sao lưu để giữ hoặc chuyển máy.
+- Top 10 kỳ T11/2026 lấy từ file người dùng cung cấp, chưa đối chiếu. Kỳ T7/2026 của VESAF, VMEEF, VEOF lấy từ báo cáo tháng VinaCapital. Không phải khuyến nghị đầu tư.
+
+## Cài lên điện thoại
+Mở link GitHub Pages của repo bằng Safari (iPhone) hoặc Chrome (Android), chọn Chia sẻ → Thêm vào MH chính / Cài đặt ứng dụng.
