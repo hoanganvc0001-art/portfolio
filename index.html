@@ -53,6 +53,10 @@ section{padding:24px 0}
 .frow:last-of-type{border-bottom:0}
 .frow b{display:block;font-size:15px}.frow small{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frow input{width:100%;text-align:right;font-weight:600}
+.stkh{font-size:15px;margin:18px 0 2px}
+.srow{display:grid;grid-template-columns:96px minmax(0,1fr) 48px 36px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.srow input{width:100%;font-weight:600}.srow input.t{text-transform:uppercase}.srow input.v{text-align:right}
+.srow .pct{font-size:13px;text-align:right}.srow button{padding:6px 0;min-width:0}
 .pct{text-align:right;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.3}.pct b{display:block;color:var(--ink);font-size:14px;white-space:nowrap}
 .alert{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin-top:18px}
 .alert h3{margin:0 0 6px;font-size:17px}
@@ -378,6 +382,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <h2>Số tiền ở từng quỹ (triệu đồng)</h2>
     <p class="note" id="sampleNote"></p>
     <div id="inputs"></div>
+    <h3 class="stkh">Cổ phiếu tự mua (triệu đồng)</h3>
+    <p class="note">Gõ mã và số tiền. App cộng đúng số bạn nhập vào tổng danh mục, tỷ trọng cổ phiếu, mã và ngành (gộp chung nếu quỹ cũng đang giữ mã đó). App không tự lấy giá: bạn có thể nhập giá vốn, hoặc giá trị hiện tại để tổng tài sản sát thực tế hơn, và sửa lại khi giá đổi.</p>
+    <div id="stkIn"></div>
+    <div class="acts" style="margin-top:6px"><button id="stkAdd">+ Thêm mã</button></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:14px 0 0">
     <div class="acts">
      <button class="pri" id="snapBtn">Lưu mốc tháng này</button>
@@ -2622,7 +2630,7 @@ function migrate(d) {
  Object.values(d.profiles).forEach(p => {
   if (p.units) { p.amounts = p.amounts || {}; Object.entries(p.units).forEach(([id, u]) => { const f = d.funds.find(x => x.id === id); if (f && f.nav && u > 0) p.amounts[id] = Math.round(u * f.nav); }); delete p.units; }
   p.amounts = p.amounts || {}; delete p.target;
-  p.ext = p.ext || []; p.alerts = p.alerts || {tk:5, sec:25}; p.hist = p.hist || [];
+  p.ext = p.ext || []; p.stk = p.stk || []; p.alerts = p.alerts || {tk:5, sec:25}; p.hist = p.hist || [];
  });
  d.v = 3; syncFunds(d); return d;
 }
@@ -2660,11 +2668,16 @@ function calc() {
   ["st","bd","cs"].forEach(k => cls[k] += row[k]); per.push(row);
   if (amt > 0) f.h.forEach(h => add(h.t, h.s, h.k, amt*h.w/100, f.id));
  });
- const ex = {f:{id:OWN, name:"Ngoài quỹ", full:"Tài sản bạn tự nắm"}, amt:0, st:0, bd:0, cs:0, gd:0, ot:0, items:[]};
+ const ex = {f:{id:OWN, name:"Cổ phiếu tự mua", full:"Cổ phiếu bạn mua trực tiếp"}, amt:0, st:0, bd:0, cs:0, gd:0, ot:0, items:[]};
+ (p.stk || []).forEach(x => { const v = +x.v || 0, t = String(x.t || "").trim().toUpperCase(); if (!t || v <= 0) return;
+  ex.amt += v; ex.st += v; ex.items.push({name:t, v}); add(t, secOf(t), "S", v, OWN); });
+ total += ex.amt; cls.st += ex.st;
  if (ex.amt > 0) per.push(ex);
  const list = Object.values(map).map(o => ({...o, n:Object.keys(o.funds).length})).sort((x, y) => y.v - x.v);
  return {total, cls, known, list, per, ex};
 }
+/* ngành của mã tự mua: lấy theo dữ liệu top 10 của các quỹ, không có thì ghi chưa rõ */
+function secOf(t) { for (const f of S.funds) for (const h of [...f.h, ...(f.hist || []).flatMap(x => x.h || [])]) if (h.t === t && h.k === "S") return h.s; return "Chưa rõ ngành"; }
 const srcName = id => id === OWN ? "Tự mua" : (S.funds.find(f => f.id === id) || {name:id}).name;
 
 function confirmBtn(btn, fn) {
@@ -2688,7 +2701,22 @@ function renderInputs() {
   inp.onblur = e => { e.target.value = fmtN((P().amounts[e.target.dataset.id] || 0) / 1e6); };
  });
 }
-confirmBtn($("zeroBtn"), () => { P().amounts = {}; P().ext = []; P().sample = false; save(); renderAll(); });
+function renderStk() {
+ const L = P().stk || (P().stk = []), T = calc().total;
+ $("stkIn").innerHTML = L.length ? L.map((x, i) => `<div class="srow">
+  <input class="t" maxlength="10" data-i="${i}" data-k="t" value="${esc(x.t || "")}" placeholder="Mã" aria-label="Mã cổ phiếu" autocapitalize="characters" autocomplete="off" spellcheck="false">
+  <input class="v" inputmode="decimal" data-i="${i}" data-k="v" value="${x.v ? fmtN(x.v / 1e6) : ""}" placeholder="0 triệu" aria-label="Số tiền mã ${esc(x.t || "")}, triệu đồng">
+  <div class="pct" id="sp-${i}">${T && x.v > 0 && x.t ? `<b>${pct(x.v / T * 100, 0)}</b>` : ""}</div>
+  <button class="ghost" data-del="${i}" aria-label="Xóa mã">×</button></div>`).join("") : `<p class="note">Chưa có mã nào.</p>`;
+ $("stkIn").querySelectorAll("input").forEach(inp => {
+  inp.oninput = e => { const o = L[+e.target.dataset.i]; if (e.target.dataset.k === "t") o.t = e.target.value.trim().toUpperCase(); else o.v = Math.round(num(e.target.value) * 1e6);
+   P().sample = false; save(); renderResults(); };
+  inp.onblur = e => { const o = L[+e.target.dataset.i]; if (o) e.target.value = e.target.dataset.k === "t" ? o.t : (o.v ? fmtN(o.v / 1e6) : ""); };
+ });
+ $("stkIn").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { L.splice(+b.dataset.del, 1); save(); renderStk(); renderResults(); });
+}
+$("stkAdd").onclick = () => { (P().stk || (P().stk = [])).push({t:"", v:0}); renderStk(); const a = $("stkIn").querySelectorAll("input.t"); a[a.length - 1].focus(); };
+confirmBtn($("zeroBtn"), () => { P().amounts = {}; P().ext = []; P().stk = []; P().sample = false; save(); renderAll(); });
 
 
 /* ---------- tổng quan (vòng tròn + 3 điều cần biết) ---------- */
@@ -2724,6 +2752,7 @@ function renderResults() {
  const r = calc(), T = r.total, p = P(), C = r.cls;
  $("sampleNote").textContent = p.sample ? "Số tiền đang là ví dụ, hãy thay bằng số của bạn. Đơn vị: triệu đồng, ví dụ gõ 150 là 150 triệu, 1,5 là 1 triệu rưỡi." : "Đơn vị: triệu đồng (gõ 150 là 150 triệu, có thể gõ 1,5). App tự tính lại và tự lưu.";
  r.per.forEach(x => { const el = $("p-" + x.f.id); if (el) el.innerHTML = x.amt ? `<b>${pct(x.amt / T * 100, 0)}</b>` : ""; });
+ (p.stk || []).forEach((x, i) => { const el = $("sp-" + i); if (el) el.innerHTML = T && x.v > 0 && x.t ? `<b>${pct(x.v / T * 100, 0)}</b>` : ""; });
  const P100 = k => T ? C[k] / T * 100 : 0;
  $("lgGd").classList.toggle("hide", !C.gd); $("lgOt").classList.toggle("hide", !C.ot);
  $("bigbar").innerHTML = T ? CLS.map(([k, l]) => { const v = P100(k); return v > 0 ? `<div class="seg s-${k}" style="width:${v}%" title="${l} ${pct(v)}">${v >= 9 ? pct(v, 0) : ""}</div>` : ""; }).join("") : `<div class="empty" style="flex:1">Chưa có tài sản nào</div>`;
@@ -2975,7 +3004,7 @@ const split = (ids, curW, pref) => { const has = curW ? ids.reduce((a, id) => a 
  const b = pref.filter(id => ids.includes(id)), base = b.length ? b : ids; return id => base.includes(id) ? 1 / base.length : 0; };
 const AWK = ["st","bd","cs"], AWL = ["Cổ phiếu","Trái phiếu","Tiền trong quỹ"], BAND = 5;
 const fundOf = id => S.funds.find(f => f.id === id);
-const fmix = id => { const f = fundOf(id); return f ? AWK.map(k => +f.mix[k] || 0) : [0, 0, 0]; };
+const fmix = id => { if (id === OWN) return [100, 0, 0]; const f = fundOf(id); return f ? AWK.map(k => +f.mix[k] || 0) : [0, 0, 0]; };
 const lookW = w => AWK.map((_, j) => Object.entries(w).reduce((a, [id, x]) => a + x * fmix(id)[j] / 100, 0));
 const awE = w => lookW(w).reduce((a, v, j) => a + v * AW.r[j] / 100, 0);
 const awLoss = (w, s) => lookW(w).reduce((a, v, j) => a + v * s[j] / 100, 0);
@@ -2985,6 +3014,7 @@ const f0 = n => Math.round(n).toLocaleString("vi-VN");
 /* quy tỷ lệ cổ phiếu E (soi chiếu) về các quỹ: giữ quỹ cân bằng như đang có, chia phần quỹ cổ phiếu và trái phiếu theo tỷ lệ bạn đang cầm để ít phải đổi */
 function toFunds(E, curW) {
  const ids = grp("eq"), bids = grp("bd"), mids = grp("mx"), v = {}; let vs = 0, vst = 0;
+ if (curW && curW[OWN] > 0) mids.push(OWN); /* cổ phiếu tự mua: giữ nguyên như đang có, tính 100% cổ phiếu */
  mids.forEach(id => { const x = curW ? Math.round(curW[id] || 0) : 0; v[id] = x; vs += x; vst += x * fmix(id)[0] / 100; });
  const sh = split(ids, curW, EQF), bh = split(bids, curW, BDF);
  const est = ids.reduce((a, id) => a + sh(id) * fmix(id)[0] / 100, 0) || 0.9;
@@ -2993,7 +3023,7 @@ function toFunds(E, curW) {
 }
 function renderMacro() {
  const p = P(), ip = p.ip || (p.ip = {}), ipr = ipScore(ip), tier = ipr ? ipr.k : "bal";
- const r = calc(), T = r.total || 0, curW = T ? Object.fromEntries(S.funds.map(f => [f.id, (+p.amounts[f.id] || 0) / T * 100])) : null;
+ const r = calc(), T = r.total || 0, curW = T ? Object.fromEntries([...S.funds.map(f => [f.id, (+p.amounts[f.id] || 0) / T * 100]), [OWN, r.ex.amt / T * 100]]) : null;
  const anchor = HV.slice(0, 2).reduce((a, h) => a + h.by[tier], 0) / 2;
  const sc = macroScore("eq"), tilt = Math.max(-5, Math.min(5, Math.round(sc / 10)));
  let E = anchor + tilt, w = toFunds(E, curW);
@@ -3034,6 +3064,7 @@ function renderMacro() {
   <div class="rech"><div><small>Mức rủi ro</small><b>${TIER[tier]}</b></div><div><small>Cổ phiếu / phòng thủ</small><b>${f0(Er)} / ${f0(100 - Er)}</b></div><div><small>Kỳ vọng</small><b>~${f1(ex)}/năm</b></div><div><small>Năm xấu có thể giảm</small><b>−${f1(dd)}</b></div></div>
   <div class="rbars"><div class="rleg"><span><i class="lg band"></i>dải mục tiêu ±${BAND}%</span><span><i class="lg tgt"></i>mục tiêu</span><span><i class="lg fill"></i>bạn đang có</span></div>${bars}</div>
   ${curW ? "" : `<p class="note">Nhập số tiền ở tab Danh mục để thấy bạn đang lệch bao nhiêu.</p>`}
+  ${curW && curW[OWN] >= 0.5 ? `<p class="note">Cổ phiếu tự mua chiếm <b>${pct(curW[OWN], 0)}</b> danh mục. App giữ nguyên phần này, tính vào phần cổ phiếu, và giảm phần quỹ cổ phiếu tương ứng.</p>` : ""}
   <div class="recw"><b>Cách app ra con số:</b> chuyên gia thế giới để <b>${f0(anchor)}% cổ phiếu</b> cho mức ${TIER[tier]}. Bối cảnh thế giới ${mood(tg)} (${sgn(tg)}), Việt Nam ${mood(vn)} (${sgn(vn)}), nên ${tilt ? `${tilt > 0 ? "cộng" : "trừ"} ${Math.abs(tilt)} điểm` : "giữ nguyên"} (tối đa ±5).${cut ? ` Vì cổ phiếu Việt Nam từng giảm khoảng 40% (2022), app hạ thêm ${cut} điểm để năm xấu không giảm quá ${f0(tol)}% bạn chịu được.` : ""} Quỹ chỉ cần xử lý khi chấm đỏ, tức lệch quá ±${BAND}%.</div>
   ${warn.length ? `<div class="recw" style="color:var(--warn)"><b style="color:inherit">Lưu ý:</b> ${warn.join(" ")}</div>` : ""}
   <div><span class="mgz">(Thông tin không rõ ràng) - Kết quả do AI suy luận</span> <small class="note">Không phải tư vấn đầu tư có giấy phép.</small></div>`;
@@ -3043,7 +3074,7 @@ function renderMacro() {
   <p class="note">Chuyên gia viết cho thị trường Mỹ và toàn cầu. Cổ phiếu Việt Nam biến động mạnh hơn, nên app có thể để thấp hơn họ khi bạn chịu giảm ít.</p>`;
  /* nhật ký khuyến nghị: lưu mỗi tháng trên máy bạn */
  const L = p.recLog || (p.recLog = []), mk = new Date().toISOString().slice(0, 7), navs = Object.fromEntries(S.funds.map(f => [f.id, +f.nav || 0]));
- if (T > 0 || dca > 0) { const e = {m:mk, eq:Math.round(Er), w:Object.fromEntries(Object.entries(w).map(([k, v]) => [k, Math.round(v * 10) / 10])), nav:navs}, i = L.findIndex(o => o.m === mk);
+ if (T > 0 || dca > 0) { const e = {m:mk, eq:Math.round(Er), w:Object.fromEntries(Object.entries(w).filter(([k]) => k !== OWN).map(([k, v]) => [k, Math.round(v * 10) / 10])), nav:navs}, i = L.findIndex(o => o.m === mk);
   if (i < 0) { L.push(e); save(); } else if (JSON.stringify(L[i].w) !== JSON.stringify(e.w)) { e.nav = L[i].nav; L[i] = e; save(); } }
  const ret = (ww, nv) => { let s = 0; for (const [id, x] of Object.entries(ww)) { const a = +nv[id], b = navs[id]; if (!(a > 0 && b > 0)) return null; s += x / 100 * (b / a - 1); } return s * 100; };
  const bm = {}; EQF.filter(fundOf).forEach(id => bm[id] = 60 / EQF.filter(fundOf).length); bm.VFF = 40; /* chuẩn cố định để so được giữa các tháng */
@@ -3093,7 +3124,7 @@ $("snapBtn").onclick = () => {
 $("snapCancel").onclick = () => $("snapForm").classList.add("hide");
 $("snapOk").onclick = () => {
  const r = calc(), d = new Date();
- P().hist.unshift({id:Date.now(), label:$("snapName").value.trim() || `Tháng ${d.getMonth() + 1}/${d.getFullYear()}`, date:d.toLocaleDateString("vi-VN"), total:r.total, amounts:{...P().amounts}, ext:clone(P().ext || []), ...r.cls});
+ P().hist.unshift({id:Date.now(), label:$("snapName").value.trim() || `Tháng ${d.getMonth() + 1}/${d.getFullYear()}`, date:d.toLocaleDateString("vi-VN"), total:r.total, amounts:{...P().amounts}, ext:clone(P().ext || []), stk:clone(P().stk || []), ...r.cls});
  $("snapForm").classList.add("hide"); save(); renderHist(); toast("Đã lưu mốc, xem ở tab Nhật ký các tháng");
 };
 $("snapName").onkeydown = e => { if (e.key === "Enter") $("snapOk").click(); };
@@ -3108,7 +3139,7 @@ function renderHist() {
   <div class="acts" style="margin:0">${s.units || s.amounts ? `<button data-load="${s.id}">Nạp lại số tiền</button>` : ""}<button class="ghost danger" data-del="${s.id}" data-confirm="Bấm lần nữa để xóa">Xóa</button></div></div>`).join("");
  $("histList").querySelectorAll("[data-load]").forEach(b => b.onclick = () => { const s = P().hist.find(x => x.id == b.dataset.load);
   if (s.amounts) P().amounts = {...s.amounts}; else { P().amounts = {}; Object.entries(s.units).forEach(([id, u]) => { const f = S.funds.find(x => x.id === id); if (f && f.nav) P().amounts[id] = Math.round(u * f.nav); }); }
-  P().ext = clone(s.ext || []); P().sample = false; save(); showTab("dash"); renderAll(); toast("Đã nạp số tiền của mốc " + s.label); });
+  P().ext = clone(s.ext || []); P().stk = clone(s.stk || []); P().sample = false; save(); showTab("dash"); renderAll(); toast("Đã nạp số tiền của mốc " + s.label); });
  $("histList").querySelectorAll("[data-del]").forEach(b => confirmBtn(b, () => { P().hist = P().hist.filter(x => x.id != b.dataset.del); save(); renderHist(); }));
 }
 
@@ -3131,7 +3162,7 @@ function showTab(t) {
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
-function renderAll() { fixActive(); renderInputs(); renderResults(); renderHist(); renderCmp(); renderMtx(); renderMacro();
+function renderAll() { fixActive(); renderInputs(); renderStk(); renderResults(); renderHist(); renderCmp(); renderMtx(); renderMacro();
  $("saveNote").textContent = docRef && remoteRead ? "Dữ liệu tự lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn thấy. Bản sao lưu dùng để cất giữ thêm." : "Dữ liệu chỉ lưu trên trình duyệt của máy này, máy khác không thấy. Hãy tải file sao lưu định kỳ để không mất, và mở file đó trên máy khác để chuyển dữ liệu."; }
 renderAll();
 if (synced) { save(); toast("Đã nạp dữ liệu quỹ mới nhất (" + DEF.ver + ")"); synced = false; }

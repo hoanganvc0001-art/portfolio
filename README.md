@@ -12,6 +12,7 @@
 - Hồ sơ đầu tư: 7 câu hỏi, chỉ lưu trên máy bạn.
 - Khuyến nghị kiểu robo-advisor: tỷ lệ cổ phiếu neo theo Vanguard LifeStrategy và BlackRock iShares Core cho mức rủi ro của bạn, nghiêng theo vĩ mô tối đa ±5 điểm, hạ thêm nếu năm xấu giảm quá mức bạn chịu được; quy về các quỹ VinaCapital (quỹ cổ phiếu, cân bằng, trái phiếu tự nhận theo tỷ lệ cổ phiếu); mỗi quỹ có dải ±5% với đèn xanh/đỏ; một dòng hành động "Tháng này". Kiểm chứng: so với chuyên gia (Vanguard, BlackRock, J.P. Morgan LTCMA 2027), nhật ký khuyến nghị hằng tháng so với chuẩn 60/40 (chỉ lưu trên máy bạn).
 - Có đủ 7 quỹ mở VinaCapital: VESAF, VMEEF, VEOF, VDEF, VIBF, VFF, VLBF. Số liệu quỹ tự cập nhật hằng tháng (khoảng ngày 16) từ báo cáo tháng VinaCapital và NAV trên Fmarket. Khi app có quỹ mới hoặc số liệu mới, số tiền, hồ sơ và nhật ký đã lưu trên máy bạn được giữ nguyên.
+- Ô "Cổ phiếu tự mua": nhập mã và số tiền (triệu đồng), cộng vào tổng danh mục, tỷ trọng cổ phiếu, mã và ngành (gộp với mã quỹ đang giữ), và được tính vào phần cổ phiếu khi khuyến nghị phân bổ. App không tự lấy giá.
 - Nhật ký dự báo: lưu mỗi lần cập nhật vĩ mô, chấm đúng/sai sau 3, 6, 12 tháng.
 - So sánh top 10 của từng quỹ giữa các kỳ: biểu đồ đường dốc, mã mới vào, bị loại, tăng, giảm.
 - Nhật ký theo tháng, sao lưu ra file (cuối tab Nhật ký).
