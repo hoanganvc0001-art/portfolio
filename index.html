@@ -47,7 +47,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 textarea{width:100%;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
 section{padding:24px 0}
 .hide{display:none!important}
-.main{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:28px;align-items:start}
+.main{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:28px;align-items:start}.main.one{grid-template-columns:minmax(0,1fr);max-width:720px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) 150px 48px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .frow:last-of-type{border-bottom:0}
@@ -377,7 +377,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <div class="nwk" id="nwK"></div>
    <div class="nwfig" id="nwBox"><svg id="nw" role="img" aria-label="Biểu đồ tổng tài sản theo tháng"></svg></div>
   </section>
-  <section class="main">
+  <section class="main one">
    <div class="panel">
     <h2>Số tiền ở từng quỹ (triệu đồng)</h2>
     <p class="note" id="sampleNote"></p>
@@ -395,7 +395,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
      <input id="snapName" maxlength="40"><button class="pri" id="snapOk">Lưu</button><button id="snapCancel">Hủy</button>
     </div>
    </div>
-   <div class="pic">
+   <div class="pic hide" aria-hidden="true"><!-- bỏ theo yêu cầu: trùng thông tin với vòng tròn tổng quan; giữ phần tử để code cũ không lỗi -->
     <h2>Tài sản thực tế sau khi bóc tách quỹ</h2>
     <p class="note">Thanh lớn là cả danh mục. Mỗi dòng dưới là một quỹ, dài theo số tiền.</p>
     <div class="bigbar" id="bigbar"></div>
@@ -433,8 +433,8 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </table></div>
    </details>
   </section>
-  <section class="ovsec">
-   <h2>Các quỹ trùng nhau bao nhiêu?</h2>
+  <section class="ovsec"><details id="ovD">
+   <summary style="cursor:pointer;font-weight:700;font-size:18px">Các quỹ trùng nhau bao nhiêu? <small class="note" style="font-weight:400">bấm để xem</small></summary>
    <p class="note">Chọn hai quỹ. Phần hai vòng tròn chồng lên nhau là tỷ lệ danh mục hai quỹ cùng nắm (tính trên top 10 công bố).</p>
    <div class="ovpick"><label>Quỹ thứ nhất<select id="ovA"></select></label><label>Quỹ thứ hai<select id="ovB"></select></label></div>
    <div class="ovgrid">
@@ -444,7 +444,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
    <h3 class="ovh" style="margin-top:18px">Xếp hạng các cặp quỹ, bấm để xem</h3>
    <div id="ovPairs" class="ovpairs"></div>
    <p class="note" style="margin-top:10px">Chỉ tính trên top 10 công bố (khoảng 50–80% mỗi quỹ), nên mức trùng thật có thể cao hơn.</p>
-  </section>
+  </details></section>
  </div>
 
  <div id="v-macro" class="hide">
