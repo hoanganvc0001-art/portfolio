@@ -3182,6 +3182,19 @@ if (synced) { save(); toast("Đã nạp dữ liệu quỹ mới nhất (" + DEF.
 })();
 }
 </script>
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+<script>
+/* tự nhận bản mới: kiểm tra mỗi lần mở app hoặc đưa app từ nền lên; có bản mới thì tải lại trang (số liệu đã lưu ngay khi gõ, nên không mất). Đang gõ dở thì chờ gõ xong mới tải lại */
+if ("serviceWorker" in navigator) {
+ let had = !!navigator.serviceWorker.controller, pend = false;
+ const reload = () => { const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) { pend = true; return; } location.reload(); };
+ navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) reload(); had = true; });
+ document.addEventListener("focusout", () => { if (pend) setTimeout(() => { if (pend) { pend = false; reload(); } }, 300); });
+ addEventListener("load", () => navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(reg => {
+  const chk = () => reg.update().catch(() => {});
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") chk(); });
+  addEventListener("pageshow", chk); setInterval(chk, 30 * 60 * 1000);
+ }).catch(() => {}));
+}
+</script>
 </body>
 </html>
